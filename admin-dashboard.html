@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | TeamProof</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body>
+
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+        <a href="index.html" class="brand">
+            <span class="brand-mark"><i class="fa-solid fa-layer-group"></i></span>
+            Team<span>Proof.</span>
+        </a>
+
+        <p class="nav-label">Navigation</p>
+        <a href="index.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-house"></i> Home</span>
+        </a>
+        <a href="admin-dashboard.html" class="nav-link-custom active" id="sidebarHomeLink">
+            <span class="nav-link-left"><i class="fa-solid fa-gauge-high"></i> Dashboard</span>
+        </a>
+        <a href="projects.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-folder"></i> Projects</span>
+        </a>
+        <a href="tasks.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-list-check"></i> Tasks</span>
+        </a>
+        <a href="contributions.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-chart-line"></i> Contributions</span>
+        </a>
+        <a href="reports.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-file-lines"></i> Reports</span>
+        </a>
+
+        <p class="nav-label">Account &amp; Alerts</p>
+        <button type="button" class="nav-link-custom" id="sidebarNotifBtn">
+            <span class="nav-link-left"><i class="fa-solid fa-bell"></i> Notifications</span>
+            <span class="sidebar-badge d-none" id="sidebarNotifBadge">0</span>
+        </button>
+        <a href="settings.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-gear"></i> Settings</span>
+        </a>
+        <a href="login.html" class="nav-link-custom" id="logoutLink" data-action="logout">
+            <span class="nav-link-left"><i class="fa-solid fa-right-from-bracket"></i> Logout</span>
+        </a>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <div class="d-flex align-items-center gap-3">
+                <button class="menu-btn" id="menuButton" aria-label="Open menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <h1 class="page-title">Platform Administration</h1>
+                    <p class="page-subtitle">Platform statistics, user & role control, project overview, and audit log.</p>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+                <button class="notif-trigger" aria-label="Notifications" id="notifButton">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+                <div class="d-flex align-items-center gap-2">
+                    <div class="avatar" id="topbarAvatar">A</div>
+                    <div class="d-none d-md-block">
+                        <div class="fw-bold small" id="topbarUserName">Administrator</div>
+                        <div class="text-muted" style="font-size:11px;" id="topbarUserRole">Platform Admin</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Welcome Banner -->
+        <section class="welcome-banner">
+            <i class="fa-solid fa-shield-halved welcome-icon"></i>
+            <h2>Platform Control Center</h2>
+            <p>Manage students, team leaders, and faculty accounts, monitor platform metrics, and audit system projects.</p>
+        </section>
+
+        <!-- Primary Platform Stats -->
+        <section class="row g-3 mb-4">
+            <div class="col-6 col-xl-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                    <h3 class="stat-value" id="adminStatUsers">0</h3>
+                    <p class="stat-label">Total Platform Users</p>
+                </div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-folder-tree"></i></div>
+                    <h3 class="stat-value" id="adminStatProjects">0</h3>
+                    <p class="stat-label">Total Projects</p>
+                </div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-list-check"></i></div>
+                    <h3 class="stat-value" id="adminStatTasks">0</h3>
+                    <p class="stat-label">Total Tasks Tracked</p>
+                </div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-award"></i></div>
+                    <h3 class="stat-value" style="color:var(--orange);" id="adminStatContributions">0</h3>
+                    <p class="stat-label">Contributions Logged</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Role Breakdown Row -->
+        <section class="row g-3 mb-4">
+            <div class="col-6 col-md-3">
+                <div class="panel py-3 px-3 d-flex justify-content-between align-items-center">
+                    <span class="small fw-semibold text-muted">Students</span>
+                    <span class="role-badge student fs-6" id="countStudents">0</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="panel py-3 px-3 d-flex justify-content-between align-items-center">
+                    <span class="small fw-semibold text-muted">Team Leaders</span>
+                    <span class="role-badge leader fs-6" id="countLeaders">0</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="panel py-3 px-3 d-flex justify-content-between align-items-center">
+                    <span class="small fw-semibold text-muted">Faculty Mentors</span>
+                    <span class="role-badge faculty fs-6" id="countFaculty">0</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="panel py-3 px-3 d-flex justify-content-between align-items-center">
+                    <span class="small fw-semibold text-muted">Administrators</span>
+                    <span class="role-badge admin fs-6" id="countAdmins">0</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- User Management Panel -->
+        <section class="panel mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div>
+                    <h2 class="section-title">User Accounts & Role Management</h2>
+                    <p class="text-muted small mb-0">Add, edit, activate, deactivate, or delete platform users.</p>
+                </div>
+                <button type="button" class="btn-orange btn-sm" data-bs-toggle="modal" data-bs-target="#addUserModal">
+                    <i class="fa-solid fa-user-plus"></i> Add New User
+                </button>
+            </div>
+
+            <div class="row g-2 mb-3">
+                <div class="col-md-6">
+                    <div class="input-group input-group-sm">
+                        <span class="input-group-text bg-white border-end-0"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+                        <input type="text" class="form-control border-start-0" id="userSearchInput" placeholder="Search by name, email, or department...">
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <select class="form-select form-select-sm" id="roleFilter">
+                        <option value="all">All Roles</option>
+                        <option value="student">Students</option>
+                        <option value="leader">Team Leaders</option>
+                        <option value="faculty">Faculty Mentors</option>
+                        <option value="admin">Administrators</option>
+                    </select>
+                </div>
+                <div class="col-md-3 col-6">
+                    <select class="form-select form-select-sm" id="statusFilter">
+                        <option value="all">All Statuses</option>
+                        <option value="active">Active Only</option>
+                        <option value="inactive">Deactivated Only</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle small mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>User Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Department</th>
+                            <th>Status</th>
+                            <th>Joined</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <tr><td colspan="7" class="text-center py-4 text-muted">Loading user accounts...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Project Overview & Administrative Activities -->
+        <section class="row g-4">
+            <div class="col-lg-8">
+                <div class="panel panel-full">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2 class="section-title">Project & Task Overview</h2>
+                        <a href="projects.html" class="view-link">Manage All Projects</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle small mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Project</th>
+                                    <th>Team / Dept</th>
+                                    <th>Leader</th>
+                                    <th>Status</th>
+                                    <th>Deadline</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminProjectsBody">
+                                <tr><td colspan="6" class="text-center py-3 text-muted">Loading projects...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="panel panel-full">
+                    <div class="mb-3">
+                        <h2 class="section-title">Recent Administrative Activity</h2>
+                        <small class="text-muted">Latest registrations & platform status</small>
+                    </div>
+                    <div id="recentAdminActivity">
+                        <div class="text-center py-3 text-muted small">Loading activity...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- Modal: Add User -->
+<div class="modal fade" id="addUserModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4">
+            <div class="modal-header border-bottom">
+                <h5 class="modal-title fw-bold">Create User Account</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="adminAddUserForm">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Full Name</label>
+                        <input type="text" class="form-control" id="addUserName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Email Address</label>
+                        <input type="email" class="form-control" id="addUserEmail" required>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label small fw-bold">System Role</label>
+                            <select class="form-select" id="addUserRole" required>
+                                <option value="student" selected>Student</option>
+                                <option value="leader">Team Leader</option>
+                                <option value="faculty">Faculty Mentor</option>
+                                <option value="admin">Administrator</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-bold">Department</label>
+                            <input type="text" class="form-control" id="addUserDept" value="Computer Science" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Password</label>
+                        <input type="password" class="form-control" id="addUserPassword" minlength="6" required>
+                    </div>
+                </div>
+                <div class="modal-footer border-top">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn-orange">Create Account</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Edit User -->
+<div class="modal fade" id="editUserModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4">
+            <div class="modal-header border-bottom">
+                <h5 class="modal-title fw-bold">Edit User & Role Permissions</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="adminEditUserForm">
+                <input type="hidden" id="editUserId">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Full Name</label>
+                        <input type="text" class="form-control" id="editUserName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Email Address</label>
+                        <input type="email" class="form-control" id="editUserEmail" required>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label small fw-bold">Role</label>
+                            <select class="form-select" id="editUserRole" required>
+                                <option value="student">Student</option>
+                                <option value="leader">Team Leader</option>
+                                <option value="faculty">Faculty Mentor</option>
+                                <option value="admin">Administrator</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-bold">Department</label>
+                            <input type="text" class="form-control" id="editUserDept" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Reset Password (optional)</label>
+                        <input type="password" class="form-control" id="editUserPassword" placeholder="Leave blank to keep current">
+                    </div>
+                </div>
+                <div class="modal-footer border-top">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn-orange">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/dashboard-common.js"></script>
+<script>
+    let platformUsers = [];
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        await loadAdminDashboard();
+        document.getElementById('userSearchInput').addEventListener('input', filterAndRenderUsers);
+        document.getElementById('roleFilter').addEventListener('change', filterAndRenderUsers);
+        document.getElementById('statusFilter').addEventListener('change', filterAndRenderUsers);
+    });
+
+    async function loadAdminDashboard() {
+        try {
+            const [statsRes, usersRes, projectsRes] = await Promise.all([
+                TeamProofAPI.getAdminStats(),
+                TeamProofAPI.getAllUsers(),
+                TeamProofAPI.getProjects()
+            ]);
+
+            if (statsRes.success && statsRes.stats) {
+                const s = statsRes.stats;
+                document.getElementById('adminStatUsers').textContent = s.users.total || 0;
+                document.getElementById('adminStatProjects').textContent = s.projects.total || 0;
+                document.getElementById('adminStatTasks').textContent = s.tasks.total || 0;
+                document.getElementById('adminStatContributions').textContent = s.contributions.total || 0;
+
+                document.getElementById('countStudents').textContent = s.users.students || 0;
+                document.getElementById('countLeaders').textContent = s.users.leaders || 0;
+                document.getElementById('countFaculty').textContent = s.users.faculty || 0;
+                document.getElementById('countAdmins').textContent = s.users.admins || 0;
+
+                renderRecentActivity(s.recentUsers || []);
+            }
+
+            platformUsers = usersRes.users || [];
+            filterAndRenderUsers();
+            renderProjectsAudit(projectsRes.projects || []);
+        } catch (err) {
+            console.error('Admin dashboard load error:', err);
+        }
+    }
+
+    function filterAndRenderUsers() {
+        const query = document.getElementById('userSearchInput').value.toLowerCase().trim();
+        const role = document.getElementById('roleFilter').value;
+        const status = document.getElementById('statusFilter').value;
+
+        const filtered = platformUsers.filter(u => {
+            const name = (u.fullName || u.name || '').toLowerCase();
+            const email = (u.email || '').toLowerCase();
+            const dept = (u.department || '').toLowerCase();
+            return (!query || name.includes(query) || email.includes(query) || dept.includes(query)) &&
+                   (role === 'all' || u.role === role) &&
+                   (status === 'all' || (status === 'active' ? u.isActive : !u.isActive));
+        });
+
+        const tbody = document.getElementById('usersTableBody');
+        if (!filtered.length) {
+            tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-muted">No users found matching filters.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = filtered.map(u => {
+            const name = u.fullName || u.name || 'User';
+            const joined = u.createdAt ? new Date(u.createdAt).toLocaleDateString() : 'N/A';
+            return `
+                <tr>
+                    <td class="fw-bold">${escapeHtml(name)}</td>
+                    <td>${escapeHtml(u.email)}</td>
+                    <td><span class="role-badge ${escapeHtml(u.role)}">${escapeHtml(u.role.toUpperCase())}</span></td>
+                    <td>${escapeHtml(u.department || 'Computer Science')}</td>
+                    <td><span class="status ${u.isActive ? 'completed' : 'inactive'}">${u.isActive ? 'Active' : 'Deactivated'}</span></td>
+                    <td>${joined}</td>
+                    <td class="text-end text-nowrap">
+                        <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2 me-1" style="font-size:11px;" onclick="openEditUser('${u._id}')">Edit</button>
+                        <button type="button" class="btn btn-sm ${u.isActive ? 'btn-outline-warning' : 'btn-outline-success'} py-0 px-2 me-1" style="font-size:11px;" onclick="toggleUser('${u._id}')">${u.isActive ? 'Deactivate' : 'Activate'}</button>
+                        <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" style="font-size:11px;" onclick="deleteUser('${u._id}', '${escapeHtml(name)}')"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    function renderProjectsAudit(projects) {
+        const tbody = document.getElementById('adminProjectsBody');
+        if (!projects.length) {
+            tbody.innerHTML = '<tr><td colspan="6" class="text-center py-3 text-muted">No projects found.</td></tr>';
+            return;
+        }
+        tbody.innerHTML = projects.map(p => {
+            const title = p.title || p.projectName || 'Project';
+            const leaderName = p.leader ? (p.leader.fullName || p.leader.name) : 'Unassigned';
+            const deadline = p.deadline ? new Date(p.deadline).toLocaleDateString() : 'N/A';
+            return `
+                <tr>
+                    <td class="fw-bold">${escapeHtml(title)}</td>
+                    <td>${escapeHtml(p.teamName || 'Team')} · ${escapeHtml(p.department || 'CS')}</td>
+                    <td>${escapeHtml(leaderName)}</td>
+                    <td><span class="status ${['completed', 'Completed'].includes(p.status) ? 'completed' : 'active'}">${escapeHtml(p.status || 'Active')}</span></td>
+                    <td>${deadline}</td>
+                    <td class="text-end">
+                        <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" style="font-size:11px;" onclick="adminDeleteProject('${p._id}', '${escapeHtml(title)}')"><i class="fa-solid fa-trash"></i> Delete</button>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    function renderRecentActivity(recentUsers) {
+        const container = document.getElementById('recentAdminActivity');
+        if (!recentUsers.length) {
+            container.innerHTML = '<div class="text-center py-3 text-muted small">No recent registrations.</div>';
+            return;
+        }
+        container.innerHTML = recentUsers.map(u => {
+            const name = u.fullName || u.name || 'User';
+            return `
+                <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                    <div>
+                        <div class="fw-semibold small">${escapeHtml(name)}</div>
+                        <div class="text-muted" style="font-size:11.5px;">Joined as ${escapeHtml(u.role)} · ${new Date(u.createdAt).toLocaleDateString()}</div>
+                    </div>
+                    <span class="status ${u.isActive ? 'completed' : 'inactive'}">${u.isActive ? 'Active' : 'Off'}</span>
+                </div>
+            `;
+        }).join('');
+    }
+
+    document.getElementById('adminAddUserForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+            await TeamProofAPI.createAdminUser({
+                fullName: document.getElementById('addUserName').value.trim(),
+                email: document.getElementById('addUserEmail').value.trim(),
+                role: document.getElementById('addUserRole').value,
+                department: document.getElementById('addUserDept').value.trim(),
+                password: document.getElementById('addUserPassword').value
+            });
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('addUserModal')).hide();
+            document.getElementById('adminAddUserForm').reset();
+            showToast('User created successfully!', 'success');
+            await loadAdminDashboard();
+        } catch (err) {
+            showToast(err.message, 'error');
+        }
+    });
+
+    function openEditUser(id) {
+        const u = platformUsers.find(user => String(user._id) === String(id));
+        if (!u) return;
+        document.getElementById('editUserId').value = u._id;
+        document.getElementById('editUserName').value = u.fullName || u.name || '';
+        document.getElementById('editUserEmail').value = u.email || '';
+        document.getElementById('editUserRole').value = u.role || 'student';
+        document.getElementById('editUserDept').value = u.department || 'Computer Science';
+        document.getElementById('editUserPassword').value = '';
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('editUserModal')).show();
+    }
+
+    document.getElementById('adminEditUserForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('editUserId').value;
+        const payload = {
+            fullName: document.getElementById('editUserName').value.trim(),
+            email: document.getElementById('editUserEmail').value.trim(),
+            role: document.getElementById('editUserRole').value,
+            department: document.getElementById('editUserDept').value.trim()
+        };
+        const pwd = document.getElementById('editUserPassword').value.trim();
+        if (pwd) payload.password = pwd;
+        try {
+            await TeamProofAPI.updateAdminUser(id, payload);
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('editUserModal')).hide();
+            showToast('User updated successfully!', 'success');
+            await loadAdminDashboard();
+        } catch (err) {
+            showToast(err.message, 'error');
+        }
+    });
+
+    async function toggleUser(id) {
+        try {
+            const res = await TeamProofAPI.toggleUserStatus(id);
+            showToast(res.message, 'success');
+            await loadAdminDashboard();
+        } catch (err) {
+            showToast(err.message, 'error');
+        }
+    }
+
+    async function deleteUser(id, name) {
+        if (!confirm(`Permanently delete user "${name}"?`)) return;
+        try {
+            await TeamProofAPI.deleteAdminUser(id);
+            showToast('User deleted.', 'success');
+            await loadAdminDashboard();
+        } catch (err) {
+            showToast(err.message, 'error');
+        }
+    }
+
+    async function adminDeleteProject(id, title) {
+        if (!confirm(`Delete project "${title}" and all its tasks?`)) return;
+        try {
+            await TeamProofAPI.deleteProject(id);
+            showToast('Project deleted.', 'success');
+            await loadAdminDashboard();
+        } catch (err) {
+            showToast(err.message, 'error');
+        }
+    }
+</script>
+</body>
+</html>

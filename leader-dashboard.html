@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Leader Dashboard | TeamProof</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body>
+
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+        <a href="index.html" class="brand">
+            <span class="brand-mark"><i class="fa-solid fa-layer-group"></i></span>
+            Team<span>Proof.</span>
+        </a>
+
+        <p class="nav-label">Navigation</p>
+        <a href="index.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-house"></i> Home</span>
+        </a>
+        <a href="leader-dashboard.html" class="nav-link-custom active" id="sidebarHomeLink">
+            <span class="nav-link-left"><i class="fa-solid fa-gauge-high"></i> Dashboard</span>
+        </a>
+        <a href="projects.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-folder"></i> Projects</span>
+        </a>
+        <a href="tasks.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-list-check"></i> Tasks</span>
+        </a>
+        <a href="contributions.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-chart-line"></i> Contributions</span>
+        </a>
+        <a href="reports.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-file-lines"></i> Reports</span>
+        </a>
+
+        <p class="nav-label">Account &amp; Alerts</p>
+        <button type="button" class="nav-link-custom" id="sidebarNotifBtn">
+            <span class="nav-link-left"><i class="fa-solid fa-bell"></i> Notifications</span>
+            <span class="sidebar-badge d-none" id="sidebarNotifBadge">0</span>
+        </button>
+        <a href="settings.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-gear"></i> Settings</span>
+        </a>
+        <a href="login.html" class="nav-link-custom" id="logoutLink" data-action="logout">
+            <span class="nav-link-left"><i class="fa-solid fa-right-from-bracket"></i> Logout</span>
+        </a>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <div class="d-flex align-items-center gap-3">
+                <button class="menu-btn" id="menuButton" aria-label="Open menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <h1 class="page-title">Team Leader Dashboard</h1>
+                    <p class="page-subtitle">Team overview, member performance, project progress, and pending reviews.</p>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+                <button class="notif-trigger" aria-label="Notifications" id="notifButton">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+                <div class="d-flex align-items-center gap-2">
+                    <div class="avatar" id="topbarAvatar">L</div>
+                    <div class="d-none d-md-block">
+                        <div class="fw-bold small" id="topbarUserName">Team Leader</div>
+                        <div class="text-muted" style="font-size:11px;" id="topbarUserRole">Team Leader</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Welcome Banner -->
+        <section class="welcome-banner">
+            <i class="fa-solid fa-people-group welcome-icon"></i>
+            <h2>Team Overview & Delivery</h2>
+            <p>Coordinate milestones, distribute tasks fairly across members, and review submitted GitHub deliverables.</p>
+        </section>
+
+        <!-- Stats Row -->
+        <section class="row g-3 mb-4">
+            <div class="col-6 col-xl-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-folder-open"></i></div>
+                    <h3 class="stat-value" id="statProjects">0</h3>
+                    <p class="stat-label">Managed Projects</p>
+                </div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                    <h3 class="stat-value" id="statMembers">0</h3>
+                    <p class="stat-label">Team Members</p>
+                </div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-list-check"></i></div>
+                    <h3 class="stat-value" id="statTasks">0</h3>
+                    <p class="stat-label">Assigned Tasks</p>
+                </div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-chart-simple"></i></div>
+                    <h3 class="stat-value" style="color:var(--orange);" id="statProgress">0%</h3>
+                    <p class="stat-label">Overall Progress</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Progress & Task Assignments -->
+        <section class="row g-4 mb-4">
+            <div class="col-lg-7">
+                <div class="panel panel-full">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <h2 class="section-title">Project Progress</h2>
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-sm btn-soft" data-bs-toggle="modal" data-bs-target="#newProjectModal">
+                                <i class="fa-solid fa-plus me-1"></i> New Project
+                            </button>
+                            <a href="projects.html" class="view-link align-self-center">View all</a>
+                        </div>
+                    </div>
+                    <div id="leaderProjectsContainer">
+                        <div class="text-center py-4 text-muted small">Loading project progress...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="panel panel-full">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <h2 class="section-title">Task Assignments</h2>
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-sm btn-soft" data-bs-toggle="modal" data-bs-target="#assignTaskModal">
+                                <i class="fa-solid fa-plus me-1"></i> Assign Task
+                            </button>
+                            <a href="tasks.html" class="view-link align-self-center">View all</a>
+                        </div>
+                    </div>
+                    <div id="leaderTasksContainer">
+                        <div class="text-center py-4 text-muted small">Loading task assignments...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Member Performance & Pending Reviews -->
+        <section class="row g-4">
+            <div class="col-lg-5">
+                <div class="panel panel-full">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2 class="section-title">Team Member Performance</h2>
+                        <a href="reports.html" class="view-link">Full Report</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle small mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Member</th>
+                                    <th>Tasks</th>
+                                    <th>Score</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teamPerfBody">
+                                <tr><td colspan="3" class="text-center py-3 text-muted">Loading team metrics...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="panel panel-full">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2 class="section-title">Pending & Submitted Reviews</h2>
+                        <a href="contributions.html" class="view-link">All Contributions</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle small mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Member</th>
+                                    <th>Deliverable</th>
+                                    <th>GitHub Link</th>
+                                    <th>Pts</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="contributionsReviewBody">
+                                <tr><td colspan="6" class="text-center py-3 text-muted">Loading submissions...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- Modal: New Project -->
+<div class="modal fade" id="newProjectModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4">
+            <div class="modal-header border-bottom">
+                <h5 class="modal-title fw-bold">Create Group Project</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="leaderNewProjectForm">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Project Title</label>
+                        <input type="text" class="form-control" id="modalProjectTitle" placeholder="e.g. AI Attendance System" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Team Name</label>
+                        <input type="text" class="form-control" id="modalTeamName" value="Team Alpha" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Description</label>
+                        <textarea class="form-control" id="modalProjectDesc" rows="3" required></textarea>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label small fw-bold">Department</label>
+                            <input type="text" class="form-control" id="modalProjectDept" value="Computer Science" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-bold">Deadline</label>
+                            <input type="date" class="form-control" id="modalProjectDeadline" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">GitHub Repository (Optional)</label>
+                        <input type="url" class="form-control" id="modalProjectGithub" placeholder="https://github.com/org/repo">
+                    </div>
+                </div>
+                <div class="modal-footer border-top">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn-orange">Create Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Assign Task -->
+<div class="modal fade" id="assignTaskModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4">
+            <div class="modal-header border-bottom">
+                <h5 class="modal-title fw-bold">Assign New Task</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="leaderAssignTaskForm">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Task Title</label>
+                        <input type="text" class="form-control" id="taskTitleInput" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Project</label>
+                        <select class="form-select" id="taskProjectSelect" required></select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Assign To</label>
+                        <select class="form-select" id="taskAssigneeSelect" required></select>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label small fw-bold">Priority</label>
+                            <select class="form-select" id="taskPrioritySelect">
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-bold">Difficulty</label>
+                            <select class="form-select" id="taskDifficultySelect">
+                                <option value="easy">Easy (10 pts)</option>
+                                <option value="medium" selected>Medium (20 pts)</option>
+                                <option value="hard">Hard (30 pts)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Deadline</label>
+                        <input type="date" class="form-control" id="taskDeadlineInput" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Instructions</label>
+                        <textarea class="form-control" id="taskDescInput" rows="2"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-top">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn-orange">Assign Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/dashboard-common.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('modalProjectDeadline').min = today;
+        document.getElementById('taskDeadlineInput').min = today;
+        await loadLeaderData();
+    });
+
+    async function loadLeaderData() {
+        try {
+            const [pRes, tRes, uRes, cRes, aRes] = await Promise.all([
+                TeamProofAPI.getProjects(),
+                TeamProofAPI.getTasks(),
+                TeamProofAPI.getUsers('role=student'),
+                TeamProofAPI.getContributions(),
+                TeamProofAPI.getAnalytics(30)
+            ]);
+
+            const projects = pRes.projects || [];
+            const tasks = tRes.tasks || [];
+            const students = uRes.users || [];
+            const contributions = cRes.contributions || [];
+
+            document.getElementById('statProjects').textContent = projects.length;
+            document.getElementById('statMembers').textContent = students.length;
+            document.getElementById('statTasks').textContent = tasks.length;
+
+            const doneCount = tasks.filter(t => ['completed', 'done'].includes(t.status)).length;
+            const overallPct = tasks.length ? Math.round((doneCount / tasks.length) * 100) : 0;
+            document.getElementById('statProgress').textContent = `${overallPct}%`;
+
+            renderLeaderProjects(projects);
+            renderLeaderTasks(tasks);
+            populateProjectDropdown(projects);
+            populateAssigneeDropdown(students);
+            renderTeamPerformance(aRes.data ? aRes.data.studentComparisons : []);
+            renderContributionsReview(contributions);
+        } catch (err) {
+            console.error('Leader dashboard load error:', err);
+        }
+    }
+
+    function renderLeaderProjects(projects) {
+        const container = document.getElementById('leaderProjectsContainer');
+        if (!projects.length) {
+            container.innerHTML = '<div class="text-center py-4 text-muted small">No active projects yet.</div>';
+            return;
+        }
+        container.innerHTML = projects.slice(0, 4).map(p => {
+            const name = p.title || p.projectName || 'Project';
+            const progress = p.calculatedProgress !== undefined ? p.calculatedProgress : (p.progress || 0);
+            const statusClass = ['completed', 'Completed'].includes(p.status) ? 'completed' : 'progress';
+            return `
+                <div class="py-3 border-bottom">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <strong class="small">${escapeHtml(name)}</strong>
+                        <span class="status ${statusClass}">${escapeHtml(p.status || 'Active')}</span>
+                    </div>
+                    <div class="d-flex justify-content-between text-muted mb-2" style="font-size:12px;">
+                        <span>${escapeHtml(p.teamName || 'Team')} · ${(p.members || []).length} members · ${p.totalTasks || 0} tasks</span>
+                        <span>${progress}%</span>
+                    </div>
+                    <div class="progress"><div class="progress-bar" style="width:${progress}%"></div></div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function renderLeaderTasks(tasks) {
+        const container = document.getElementById('leaderTasksContainer');
+        if (!tasks.length) {
+            container.innerHTML = '<div class="text-center py-4 text-muted small">No tasks assigned yet.</div>';
+            return;
+        }
+        container.innerHTML = tasks.slice(0, 5).map(t => {
+            const assignee = t.assignedTo ? (t.assignedTo.fullName || t.assignedTo.name) : 'Unassigned';
+            const isDone = ['completed', 'done'].includes(t.status);
+            return `
+                <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                    <div class="min-w-0 me-2">
+                        <div class="fw-bold small text-truncate">${escapeHtml(t.title)}</div>
+                        <div class="text-muted" style="font-size:11.5px;">Assignee: ${escapeHtml(assignee)} · ${escapeHtml(t.priority || 'medium')}</div>
+                    </div>
+                    <span class="status ${isDone ? 'completed' : 'pending'}">${isDone ? 'Completed' : 'Pending'}</span>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function renderTeamPerformance(comparisons) {
+        const tbody = document.getElementById('teamPerfBody');
+        if (!comparisons.length) {
+            tbody.innerHTML = '<tr><td colspan="3" class="text-center py-3 text-muted">No member performance data yet.</td></tr>';
+            return;
+        }
+        tbody.innerHTML = comparisons.slice(0, 6).map(s => `
+            <tr>
+                <td class="fw-bold">${escapeHtml(s.name)}</td>
+                <td>${s.tasksCompleted}/${s.tasksAssigned} done</td>
+                <td><span class="fw-bold" style="color:var(--orange);">${s.contributionScore}%</span></td>
+            </tr>
+        `).join('');
+    }
+
+    function renderContributionsReview(contributions) {
+        const tbody = document.getElementById('contributionsReviewBody');
+        if (!contributions.length) {
+            tbody.innerHTML = '<tr><td colspan="6" class="text-center py-3 text-muted">No member contributions submitted yet.</td></tr>';
+            return;
+        }
+        tbody.innerHTML = contributions.slice(0, 6).map(c => {
+            const memberName = c.user ? (c.user.fullName || c.user.name) : 'Student';
+            const github = c.githubCommitLink
+                ? `<a href="${escapeHtml(c.githubCommitLink)}" target="_blank" class="badge bg-dark text-white text-decoration-none"><i class="fa-brands fa-github me-1"></i>Link</a>`
+                : '<span class="text-muted">None</span>';
+            const isApproved = c.status === 'approved';
+            return `
+                <tr>
+                    <td class="fw-bold">${escapeHtml(memberName)}</td>
+                    <td>${escapeHtml(c.title)}</td>
+                    <td>${github}</td>
+                    <td><span class="badge bg-light text-dark">+${c.score || 10}</span></td>
+                    <td><span class="status ${isApproved ? 'completed' : 'pending'}">${escapeHtml(c.status)}</span></td>
+                    <td>
+                        ${!isApproved
+                            ? `<button type="button" class="btn btn-sm btn-success py-0 px-2" style="font-size:11px;" onclick="approveContribution('${c._id}')">Approve</button>`
+                            : '<span class="text-success small"><i class="fa-solid fa-check"></i> Verified</span>'}
+                    </td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    function populateProjectDropdown(projects) {
+        document.getElementById('taskProjectSelect').innerHTML =
+            '<option value="" disabled selected>Choose project</option>' +
+            projects.map(p => `<option value="${p._id}">${escapeHtml(p.title || p.projectName)}</option>`).join('');
+    }
+
+    function populateAssigneeDropdown(users) {
+        document.getElementById('taskAssigneeSelect').innerHTML =
+            '<option value="" disabled selected>Choose student</option>' +
+            users.map(u => `<option value="${u._id}">${escapeHtml(u.fullName || u.name)} (${escapeHtml(u.email)})</option>`).join('');
+    }
+
+    document.getElementById('leaderNewProjectForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+            await TeamProofAPI.createProject({
+                title: document.getElementById('modalProjectTitle').value.trim(),
+                projectName: document.getElementById('modalProjectTitle').value.trim(),
+                teamName: document.getElementById('modalTeamName').value.trim(),
+                description: document.getElementById('modalProjectDesc').value.trim(),
+                department: document.getElementById('modalProjectDept').value.trim(),
+                deadline: document.getElementById('modalProjectDeadline').value,
+                githubRepo: document.getElementById('modalProjectGithub').value.trim(),
+                status: 'active'
+            });
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('newProjectModal')).hide();
+            document.getElementById('leaderNewProjectForm').reset();
+            showToast('Project created successfully!', 'success');
+            await loadLeaderData();
+        } catch (err) {
+            showToast(err.message, 'error');
+        }
+    });
+
+    document.getElementById('leaderAssignTaskForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+            await TeamProofAPI.createTask({
+                title: document.getElementById('taskTitleInput').value.trim(),
+                project: document.getElementById('taskProjectSelect').value,
+                assignedTo: document.getElementById('taskAssigneeSelect').value,
+                priority: document.getElementById('taskPrioritySelect').value,
+                difficulty: document.getElementById('taskDifficultySelect').value,
+                deadline: document.getElementById('taskDeadlineInput').value,
+                description: document.getElementById('taskDescInput').value.trim()
+            });
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('assignTaskModal')).hide();
+            document.getElementById('leaderAssignTaskForm').reset();
+            showToast('Task assigned and student notified!', 'success');
+            await loadLeaderData();
+        } catch (err) {
+            showToast(err.message, 'error');
+        }
+    });
+
+    async function approveContribution(id) {
+        try {
+            await TeamProofAPI.reviewContribution(id, { status: 'approved', reviewComment: 'Verified by Team Leader.' });
+            showToast('Contribution approved!', 'success');
+            await loadLeaderData();
+        } catch (err) {
+            showToast(err.message, 'error');
+        }
+    }
+</script>
+</body>
+</html>

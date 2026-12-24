@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | TeamProof</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body>
+
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+        <a href="index.html" class="brand">
+            <span class="brand-mark"><i class="fa-solid fa-layer-group"></i></span>
+            Team<span>Proof.</span>
+        </a>
+
+        <p class="nav-label">Navigation</p>
+        <a href="index.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-house"></i> Home</span>
+        </a>
+        <a href="student-dashboard.html" class="nav-link-custom active" id="sidebarHomeLink">
+            <span class="nav-link-left"><i class="fa-solid fa-gauge-high"></i> Dashboard</span>
+        </a>
+        <a href="projects.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-folder"></i> Projects</span>
+        </a>
+        <a href="tasks.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-list-check"></i> Tasks</span>
+        </a>
+        <a href="contributions.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-chart-line"></i> Contributions</span>
+        </a>
+        <a href="reports.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-file-lines"></i> Reports</span>
+        </a>
+
+        <p class="nav-label">Account &amp; Alerts</p>
+        <button type="button" class="nav-link-custom" id="sidebarNotifBtn">
+            <span class="nav-link-left"><i class="fa-solid fa-bell"></i> Notifications</span>
+            <span class="sidebar-badge d-none" id="sidebarNotifBadge">0</span>
+        </button>
+        <a href="settings.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-gear"></i> Settings</span>
+        </a>
+        <a href="login.html" class="nav-link-custom" id="logoutLink" data-action="logout">
+            <span class="nav-link-left"><i class="fa-solid fa-right-from-bracket"></i> Logout</span>
+        </a>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <div class="d-flex align-items-center gap-3">
+                <button class="menu-btn" id="menuButton" aria-label="Open menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <h1 class="page-title">Student Dashboard</h1>
+                    <p class="page-subtitle">Your personal projects, deadlines, assigned tasks, and contribution score.</p>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+                <button class="notif-trigger" aria-label="Notifications" id="notifButton">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+                <div class="d-flex align-items-center gap-2">
+                    <div class="avatar" id="topbarAvatar">S</div>
+                    <div class="d-none d-md-block">
+                        <div class="fw-bold small" id="topbarUserName">Student</div>
+                        <div class="text-muted" style="font-size:11px;" id="topbarUserRole">Student</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Welcome Banner -->
+        <section class="welcome-banner">
+            <i class="fa-solid fa-rocket welcome-icon"></i>
+            <h2>Welcome back!</h2>
+            <p>Stay on top of upcoming deadlines, attach your GitHub work links, and verify your fair contribution score.</p>
+        </section>
+
+        <!-- Personal Statistics -->
+        <section class="row g-3 mb-4">
+            <div class="col-6 col-xl-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-folder-open"></i></div>
+                    <h3 class="stat-value" id="activeProjectsCount">0</h3>
+                    <p class="stat-label">Assigned Projects</p>
+                </div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-list-check"></i></div>
+                    <h3 class="stat-value" id="totalTasksCount">0</h3>
+                    <p class="stat-label">Assigned Tasks</p>
+                </div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+                    <h3 class="stat-value text-success" id="completedTasksCount">0</h3>
+                    <p class="stat-label">Completed Tasks</p>
+                </div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                    <h3 class="stat-value" style="color:var(--orange);" id="scoreDisplay">--%</h3>
+                    <p class="stat-label">Contribution Score</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Assigned Projects & Assigned Tasks -->
+        <section class="row g-4 mb-4">
+            <div class="col-lg-6">
+                <div class="panel panel-full">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2 class="section-title">Assigned Projects</h2>
+                        <a href="projects.html" class="view-link">Open Projects <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                    </div>
+                    <div id="projectsListContainer">
+                        <div class="text-center py-4 text-muted small">Loading assigned projects...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="panel panel-full">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2 class="section-title">Assigned Tasks</h2>
+                        <a href="tasks.html" class="view-link">Open Tasks <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                    </div>
+                    <div id="tasksListContainer">
+                        <div class="text-center py-4 text-muted small">Loading assigned tasks...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Deadlines & Recent Activity -->
+        <section class="row g-4 mb-4">
+            <div class="col-lg-6">
+                <div class="panel panel-full">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2 class="section-title">Upcoming Deadlines</h2>
+                        <a href="tasks.html" class="view-link">View Schedule</a>
+                    </div>
+                    <div id="deadlinesContainer">
+                        <div class="text-center py-4 text-muted small">Checking deadlines...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="panel panel-full">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2 class="section-title">Recent Activity</h2>
+                        <a href="contributions.html" class="view-link">Contribution Log</a>
+                    </div>
+                    <div id="recentActivityContainer">
+                        <div class="text-center py-4 text-muted small">Loading recent activity...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contribution Score Breakdown -->
+        <section class="panel">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                <div>
+                    <h2 class="section-title">Transparent Contribution Score Breakdown</h2>
+                    <p class="text-muted small mb-0">50% Task Completion + 25% GitHub Links + 25% Peer & Faculty Ratings</p>
+                </div>
+                <span class="fw-bold fs-4" style="color:var(--orange);" id="overallScorePct">--%</span>
+            </div>
+
+            <div class="progress mb-3" style="height:10px;">
+                <div class="progress-bar" id="scoreProgressBar" style="width:0%"></div>
+            </div>
+
+            <div class="row g-3 text-center">
+                <div class="col-6 col-md-3">
+                    <div class="p-2 rounded bg-light border">
+                        <small class="text-muted d-block">Task Completion</small>
+                        <strong class="fs-6" id="taskCompletionPct">--%</strong>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-2 rounded bg-light border">
+                        <small class="text-muted d-block">GitHub Activity</small>
+                        <strong class="fs-6" id="githubContribPct">--%</strong>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-2 rounded bg-light border">
+                        <small class="text-muted d-block">Peer & Faculty Rating</small>
+                        <strong class="fs-6" id="peerRatingPct">-- / 5</strong>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-2 rounded bg-light border">
+                        <small class="text-muted d-block">Total Points Earned</small>
+                        <strong class="fs-6" id="totalEarnedPoints">0 pts</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- Quick Submit Task Modal -->
+<div class="modal fade" id="submitWorkModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4">
+            <div class="modal-header border-bottom">
+                <h5 class="modal-title fw-bold">Submit Task & GitHub Proof</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="quickSubmitForm">
+                <input type="hidden" id="submitTaskId">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Task</label>
+                        <input type="text" class="form-control bg-light" id="submitTaskTitle" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">GitHub Repository or Commit Link</label>
+                        <input type="url" class="form-control" id="submitGithubLink" placeholder="https://github.com/org/repo/commit/..." required>
+                        <small class="text-muted">Grants +10 bonus contribution points.</small>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Work Summary</label>
+                        <textarea class="form-control" id="submitNotes" rows="3" placeholder="Describe what you implemented or fixed..." required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-top">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn-orange"><i class="fa-solid fa-cloud-arrow-up"></i> Submit Deliverable</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/dashboard-common.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', loadStudentDashboardData);
+
+    async function loadStudentDashboardData() {
+        try {
+            const [meRes, projectsRes, tasksRes, summaryRes, contribRes, notifRes] = await Promise.all([
+                TeamProofAPI.getMe(),
+                TeamProofAPI.getProjects(),
+                TeamProofAPI.getTasks(),
+                TeamProofAPI.getContributionSummary(),
+                TeamProofAPI.getContributions(),
+                TeamProofAPI.getNotifications()
+            ]);
+
+            if (meRes.success && meRes.stats) {
+                document.getElementById('activeProjectsCount').textContent = String(meRes.stats.activeProjects || 0);
+                document.getElementById('totalTasksCount').textContent = String(meRes.stats.totalTasks || 0);
+                document.getElementById('completedTasksCount').textContent = String(meRes.stats.completedTasks || 0);
+            }
+
+            const projects = projectsRes.projects || [];
+            const tasks = tasksRes.tasks || [];
+            renderProjects(projects);
+            renderTasks(tasks);
+            renderDeadlines(tasks);
+            renderRecentActivity(contribRes.contributions || [], notifRes.notifications || []);
+
+            if (summaryRes.success && summaryRes.summary) {
+                const s = summaryRes.summary;
+                document.getElementById('scoreDisplay').textContent = `${s.overallPercentage}%`;
+                document.getElementById('overallScorePct').textContent = `${s.overallPercentage}%`;
+                document.getElementById('scoreProgressBar').style.width = `${s.overallPercentage}%`;
+                document.getElementById('totalEarnedPoints').textContent = `${s.totalPoints || 0} pts`;
+                if (s.breakdown) {
+                    document.getElementById('taskCompletionPct').textContent = `${s.breakdown.taskCompletionRate}%`;
+                    document.getElementById('githubContribPct').textContent = `${s.breakdown.githubRate}%`;
+                    document.getElementById('peerRatingPct').textContent = `${s.averageRating} / 5 ★`;
+                }
+            }
+        } catch (err) {
+            console.error('Failed to load student dashboard:', err);
+        }
+    }
+
+    function renderProjects(projects) {
+        const container = document.getElementById('projectsListContainer');
+        if (!projects.length) {
+            container.innerHTML = '<div class="text-center py-4 text-muted small">No projects assigned yet.</div>';
+            return;
+        }
+        container.innerHTML = projects.slice(0, 4).map(p => {
+            const name = p.title || p.projectName || 'Project';
+            const progress = p.calculatedProgress !== undefined ? p.calculatedProgress : (p.progress || 0);
+            const statusClass = ['completed', 'Completed'].includes(p.status) ? 'completed' :
+                (['pending', 'Pending', 'Planning'].includes(p.status) ? 'pending' : 'active');
+            const statusLabel = statusClass === 'completed' ? 'Completed' : (statusClass === 'pending' ? 'Planning' : 'In Progress');
+
+            return `
+                <div class="py-3 border-bottom">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <strong class="small">${escapeHtml(name)}</strong>
+                        <span class="status ${statusClass}">${statusLabel}</span>
+                    </div>
+                    <div class="d-flex justify-content-between text-muted mb-2" style="font-size:12px;">
+                        <span>${escapeHtml(p.teamName || 'Team')} · ${(p.members || []).length} members</span>
+                        <span>${progress}% complete</span>
+                    </div>
+                    <div class="progress"><div class="progress-bar" style="width:${progress}%"></div></div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function renderTasks(tasks) {
+        const container = document.getElementById('tasksListContainer');
+        if (!tasks.length) {
+            container.innerHTML = '<div class="text-center py-4 text-muted small">All caught up! No tasks assigned right now.</div>';
+            return;
+        }
+        container.innerHTML = tasks.slice(0, 5).map(t => {
+            const isDone = ['completed', 'done'].includes(t.status);
+            const isInProg = ['in_progress', 'progress'].includes(t.status);
+            const statusClass = isDone ? 'completed' : (isInProg ? 'progress' : 'pending');
+            const statusLabel = isDone ? 'Completed' : (isInProg ? 'In Progress' : 'Pending');
+            const due = t.deadline ? new Date(t.deadline).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }) : 'No date';
+
+            return `
+                <div class="d-flex align-items-center gap-3 py-2 border-bottom">
+                    <input type="checkbox" class="form-check-input mt-0" ${isDone ? 'checked' : ''} onchange="toggleTaskStatus('${t._id}', this.checked)" style="cursor:pointer;">
+                    <div class="flex-grow-1 min-w-0">
+                        <div class="fw-semibold small text-truncate" style="${isDone ? 'text-decoration:line-through;color:#9ca3af;' : ''}">${escapeHtml(t.title)}</div>
+                        <div class="text-muted" style="font-size:11.5px;">Due: ${due} · ${escapeHtml(t.priority || 'medium')} priority</div>
+                    </div>
+                    <span class="status ${statusClass}">${statusLabel}</span>
+                    ${!isDone ? `<button type="button" class="btn btn-sm btn-soft py-1 px-2" onclick="openSubmitModal('${t._id}', '${escapeHtml(t.title)}')">Submit</button>` : ''}
+                </div>
+            `;
+        }).join('');
+    }
+
+    function renderDeadlines(tasks) {
+        const container = document.getElementById('deadlinesContainer');
+        const upcoming = tasks
+            .filter(t => !['completed', 'done'].includes(t.status) && t.deadline)
+            .sort((a, b) => new Date(a.deadline) - new Date(b.deadline))
+            .slice(0, 4);
+
+        if (!upcoming.length) {
+            container.innerHTML = '<div class="text-center py-4 text-success small"><i class="fa-solid fa-circle-check me-1"></i> No pending deadlines!</div>';
+            return;
+        }
+
+        const now = new Date();
+        container.innerHTML = upcoming.map(t => {
+            const dueDate = new Date(t.deadline);
+            const diffDays = Math.ceil((dueDate - now) / (1000 * 60 * 60 * 24));
+            const badgeClass = diffDays < 0 ? 'overdue' : (diffDays <= 3 ? 'pending' : 'active');
+            const badgeText = diffDays < 0 ? `${Math.abs(diffDays)}d overdue` : (diffDays === 0 ? 'Due today' : `In ${diffDays}d`);
+            const proj = t.project ? (t.project.title || t.project.projectName) : 'Project';
+
+            return `
+                <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                    <div>
+                        <div class="fw-semibold small">${escapeHtml(t.title)}</div>
+                        <div class="text-muted" style="font-size:11.5px;">${escapeHtml(proj)} · ${dueDate.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</div>
+                    </div>
+                    <span class="status ${badgeClass}">${badgeText}</span>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function renderRecentActivity(contributions, notifications) {
+        const container = document.getElementById('recentActivityContainer');
+        const events = [
+            ...contributions.slice(0, 3).map(c => ({
+                icon: 'fa-code-commit',
+                title: c.title,
+                meta: `+${c.score || 10} pts · ${new Date(c.createdAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' })}`,
+                date: new Date(c.createdAt)
+            })),
+            ...notifications.slice(0, 3).map(n => ({
+                icon: 'fa-bell',
+                title: n.title,
+                meta: `${n.message.slice(0, 65)}${n.message.length > 65 ? '...' : ''}`,
+                date: new Date(n.createdAt)
+            }))
+        ].sort((a, b) => b.date - a.date).slice(0, 4);
+
+        if (!events.length) {
+            container.innerHTML = '<div class="text-center py-4 text-muted small">No recent activity yet.</div>';
+            return;
+        }
+
+        container.innerHTML = events.map(ev => `
+            <div class="d-flex align-items-start gap-3 py-2 border-bottom">
+                <div class="project-icon" style="width:34px;height:34px;font-size:13px;flex-shrink:0;">
+                    <i class="fa-solid ${ev.icon}"></i>
+                </div>
+                <div class="min-w-0">
+                    <div class="fw-semibold small text-truncate">${escapeHtml(ev.title)}</div>
+                    <div class="text-muted" style="font-size:11.5px;">${escapeHtml(ev.meta)}</div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    async function toggleTaskStatus(id, isChecked) {
+        try {
+            await TeamProofAPI.updateTaskStatus(id, isChecked ? 'completed' : 'pending');
+            showToast(`Task marked as ${isChecked ? 'completed' : 'pending'}.`, 'success');
+            await loadStudentDashboardData();
+        } catch (err) {
+            showToast(err.message, 'error');
+        }
+    }
+
+    function openSubmitModal(id, title) {
+        document.getElementById('submitTaskId').value = id;
+        document.getElementById('submitTaskTitle').value = title;
+        document.getElementById('submitGithubLink').value = '';
+        document.getElementById('submitNotes').value = '';
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('submitWorkModal')).show();
+    }
+
+    document.getElementById('quickSubmitForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('submitTaskId').value;
+        const githubLink = document.getElementById('submitGithubLink').value.trim();
+        const submissionNotes = document.getElementById('submitNotes').value.trim();
+        try {
+            await TeamProofAPI.submitTask(id, { githubLink, submissionNotes, status: 'completed' });
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('submitWorkModal')).hide();
+            showToast('Work submitted and contribution logged!', 'success');
+            await loadStudentDashboardData();
+        } catch (err) {
+            showToast(err.message, 'error');
+        }
+    });
+</script>
+</body>
+</html>

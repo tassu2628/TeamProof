@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Analytics | TeamProof</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body>
+
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+        <a href="index.html" class="brand">
+            <span class="brand-mark"><i class="fa-solid fa-layer-group"></i></span>
+            Team<span>Proof.</span>
+        </a>
+
+        <p class="nav-label">Navigation</p>
+        <a href="index.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-house"></i> Home</span>
+        </a>
+        <a href="student-dashboard.html" class="nav-link-custom" id="sidebarHomeLink">
+            <span class="nav-link-left"><i class="fa-solid fa-gauge-high"></i> Dashboard</span>
+        </a>
+        <a href="projects.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-folder"></i> Projects</span>
+        </a>
+        <a href="tasks.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-list-check"></i> Tasks</span>
+        </a>
+        <a href="contributions.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-chart-line"></i> Contributions</span>
+        </a>
+        <a href="reports.html" class="nav-link-custom active">
+            <span class="nav-link-left"><i class="fa-solid fa-file-lines"></i> Reports</span>
+        </a>
+
+        <p class="nav-label">Account &amp; Alerts</p>
+        <button type="button" class="nav-link-custom" id="sidebarNotifBtn">
+            <span class="nav-link-left"><i class="fa-solid fa-bell"></i> Notifications</span>
+            <span class="sidebar-badge d-none" id="sidebarNotifBadge">0</span>
+        </button>
+        <a href="settings.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-gear"></i> Settings</span>
+        </a>
+        <a href="login.html" class="nav-link-custom" id="logoutLink" data-action="logout">
+            <span class="nav-link-left"><i class="fa-solid fa-right-from-bracket"></i> Logout</span>
+        </a>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <div class="d-flex align-items-center gap-3">
+                <button class="menu-btn" id="menuButton" aria-label="Open menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <h1 class="page-title">Reports & Analytics</h1>
+                    <p class="page-subtitle">Real-time Chart.js project analytics, task metrics, contribution rankings, and CSV export.</p>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+                <button class="notif-trigger" aria-label="Notifications" id="notifButton">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+                <div class="d-flex align-items-center gap-2">
+                    <div class="avatar" id="topbarAvatar">U</div>
+                    <div class="d-none d-md-block">
+                        <div class="fw-bold small" id="topbarUserName">User</div>
+                        <div class="text-muted" style="font-size:11px;" id="topbarUserRole">Member</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Date Filter & CSV Export Bar -->
+        <section class="panel mb-4 py-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div class="d-flex align-items-center gap-2">
+                    <label for="periodFilter" class="small fw-bold text-muted text-nowrap">Date Horizon:</label>
+                    <select class="form-select form-select-sm" id="periodFilter" style="width: 170px;">
+                        <option value="7">Last 7 Days</option>
+                        <option value="30" selected>Last 30 Days</option>
+                        <option value="90">Last 90 Days</option>
+                    </select>
+                </div>
+
+                <button type="button" class="btn-orange" id="exportCsvBtn">
+                    <i class="fa-solid fa-file-csv"></i> Export CSV Report
+                </button>
+            </div>
+        </section>
+
+        <!-- Summary Metrics -->
+        <section class="row g-3 mb-4">
+            <div class="col-6 col-xl-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-folder"></i></div>
+                    <h3 class="stat-value" id="statTotalProjects">0</h3>
+                    <p class="stat-label">Total Projects</p>
+                </div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+                    <h3 class="stat-value text-success" id="statTasksDone">0</h3>
+                    <p class="stat-label">Tasks Completed</p>
+                </div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3 class="stat-value text-primary" id="statCompletionRate">0%</h3>
+                    <p class="stat-label">Task Completion Rate</p>
+                </div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-award"></i></div>
+                    <h3 class="stat-value" style="color:var(--orange);" id="statAvgScore">0%</h3>
+                    <p class="stat-label">Average Student Score</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Row 1 -->
+        <section class="row g-4 mb-4">
+            <div class="col-lg-7">
+                <div class="panel panel-full">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h2 class="section-title">Activity Timeline</h2>
+                            <small class="text-muted">Completed tasks & logged contributions</small>
+                        </div>
+                        <span class="badge bg-light text-dark border" id="activityHorizonBadge">Last 30 Days</span>
+                    </div>
+                    <div style="height:260px;position:relative;">
+                        <canvas id="contributionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="panel panel-full">
+                    <div class="mb-3">
+                        <h2 class="section-title">Task Status Distribution</h2>
+                        <small class="text-muted">Completed, working, pending & overdue tasks</small>
+                    </div>
+                    <div style="height:215px;position:relative;" class="mb-2">
+                        <canvas id="taskChart"></canvas>
+                    </div>
+                    <div class="d-flex justify-content-center flex-wrap gap-3 small text-muted pt-2 border-top">
+                        <span><i class="fa-solid fa-circle me-1" style="color:#14B8A6;"></i>Done (<strong id="countCompleted">0</strong>)</span>
+                        <span><i class="fa-solid fa-circle me-1" style="color:#2563EB;"></i>Working (<strong id="countProgress">0</strong>)</span>
+                        <span><i class="fa-solid fa-circle me-1" style="color:#F97316;"></i>Pending (<strong id="countPending">0</strong>)</span>
+                        <span><i class="fa-solid fa-circle me-1" style="color:#172554;"></i>Overdue (<strong id="countOverdue">0</strong>)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Row 2: Project Progress & Student Comparison Rankings -->
+        <section class="row g-4">
+            <div class="col-lg-5">
+                <div class="panel panel-full">
+                    <div class="mb-3">
+                        <h2 class="section-title">Project Progress Analytics</h2>
+                        <small class="text-muted">Completion percentage per project</small>
+                    </div>
+                    <div style="height:260px;position:relative;">
+                        <canvas id="projectBarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="panel panel-full">
+                    <div class="mb-3">
+                        <h2 class="section-title">Contribution Rankings</h2>
+                        <small class="text-muted">Individual student comparison across platform projects</small>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle small mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Rank & Student</th>
+                                    <th>Department</th>
+                                    <th>Tasks Done</th>
+                                    <th>Points</th>
+                                    <th>Score</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentComparisonsBody">
+                                <tr><td colspan="5" class="text-center py-3 text-muted">Loading rankings...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/dashboard-common.js"></script>
+<script>
+    let contributionChartInstance = null;
+    let taskChartInstance = null;
+    let projectBarChartInstance = null;
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        await loadReports(30);
+
+        document.getElementById('periodFilter').addEventListener('change', function () {
+            const days = parseInt(this.value, 10);
+            document.getElementById('activityHorizonBadge').textContent = `Last ${days} Days`;
+            loadReports(days);
+        });
+
+        document.getElementById('exportCsvBtn').addEventListener('click', async () => {
+            const btn = document.getElementById('exportCsvBtn');
+            try {
+                btn.disabled = true;
+                await TeamProofAPI.downloadReportCsv();
+                showToast('CSV report downloaded!', 'success');
+            } catch (err) {
+                showToast(err.message || 'CSV export failed', 'error');
+            } finally {
+                btn.disabled = false;
+            }
+        });
+    });
+
+    async function loadReports(days = 30) {
+        try {
+            const res = await TeamProofAPI.getAnalytics(days);
+            if (!res.success || !res.data) return;
+            const data = res.data;
+            const sum = data.summary;
+
+            document.getElementById('statTotalProjects').textContent = sum.totalProjects;
+            document.getElementById('statTasksDone').textContent = sum.completedTasks;
+            document.getElementById('statCompletionRate').textContent = `${sum.taskCompletionRate}%`;
+            document.getElementById('statAvgScore').textContent = `${sum.averageContributionScore}%`;
+
+            document.getElementById('countCompleted').textContent = sum.completedTasks;
+            document.getElementById('countProgress').textContent = sum.inProgressTasks;
+            document.getElementById('countPending').textContent = sum.pendingTasks;
+            document.getElementById('countOverdue').textContent = sum.overdueTasks;
+
+            renderActivityChart(data.weeklyActivity.labels, data.weeklyActivity.data);
+            renderTaskChart(sum.completedTasks, sum.inProgressTasks, sum.pendingTasks, sum.overdueTasks);
+            renderProjectBarChart(data.projectProgress || []);
+            renderStudentComparisons(data.studentComparisons || []);
+        } catch (err) {
+            console.error('Reports load error:', err);
+        }
+    }
+
+    function renderActivityChart(labels, data) {
+        const ctx = document.getElementById('contributionChart');
+        if (contributionChartInstance) {
+            contributionChartInstance.data.labels = labels;
+            contributionChartInstance.data.datasets[0].data = data;
+            contributionChartInstance.update();
+            return;
+        }
+        contributionChartInstance = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels,
+                datasets: [{
+                    label: 'Contributions & Tasks Completed',
+                    data,
+                    borderColor: '#2563EB',
+                    backgroundColor: 'rgba(37, 99, 235, 0.12)',
+                    fill: true,
+                    tension: 0.35,
+                    pointRadius: 4,
+                    pointBackgroundColor: '#2563EB'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, grid: { color: '#f1f5f9' }, ticks: { precision: 0 } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+    }
+
+    function renderTaskChart(completed, inProgress, pending, overdue) {
+        const ctx = document.getElementById('taskChart');
+        const chartData = [completed || 0, inProgress || 0, pending || 0, overdue || 0];
+        if (taskChartInstance) {
+            taskChartInstance.data.datasets[0].data = chartData;
+            taskChartInstance.update();
+            return;
+        }
+        taskChartInstance = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Completed', 'In Progress', 'Pending', 'Overdue'],
+                datasets: [{
+                    data: chartData,
+                    backgroundColor: ['#14B8A6', '#2563EB', '#F97316', '#172554'],
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '68%',
+                plugins: { legend: { display: false } }
+            }
+        });
+    }
+
+    function renderProjectBarChart(projects) {
+        const ctx = document.getElementById('projectBarChart');
+        const labels = projects.slice(0, 6).map(p => p.name.length > 18 ? p.name.slice(0, 18) + '…' : p.name);
+        const values = projects.slice(0, 6).map(p => p.progress || 0);
+
+        if (projectBarChartInstance) {
+            projectBarChartInstance.data.labels = labels;
+            projectBarChartInstance.data.datasets[0].data = values;
+            projectBarChartInstance.update();
+            return;
+        }
+
+        projectBarChartInstance = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels,
+                datasets: [{
+                    label: 'Progress (%)',
+                    data: values,
+                    backgroundColor: '#14B8A6',
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { beginAtZero: true, max: 100, grid: { color: '#f3f4f6' } },
+                    y: { grid: { display: false } }
+                }
+            }
+        });
+    }
+
+    function renderStudentComparisons(students) {
+        const tbody = document.getElementById('studentComparisonsBody');
+        if (!students.length) {
+            tbody.innerHTML = '<tr><td colspan="5" class="text-center py-3 text-muted">No student comparisons available yet.</td></tr>';
+            return;
+        }
+        tbody.innerHTML = students.map((s, idx) => {
+            const medal = idx === 0 ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : `#${idx + 1}`));
+            const scoreColor = s.contributionScore >= 80 ? 'text-success' : (s.contributionScore >= 60 ? 'text-warning' : 'text-danger');
+            return `
+                <tr>
+                    <td><span class="me-2">${medal}</span> <strong>${escapeHtml(s.name)}</strong></td>
+                    <td>${escapeHtml(s.department || 'Computer Science')}</td>
+                    <td>${s.tasksCompleted} / ${s.tasksAssigned}</td>
+                    <td>${s.contributionPoints || 0} pts</td>
+                    <td class="fw-bold ${scoreColor}">${s.contributionScore}%</td>
+                </tr>
+            `;
+        }).join('');
+    }
+</script>
+</body>
+</html>

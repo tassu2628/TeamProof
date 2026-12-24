@@ -3,438 +3,319 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TeamProof | Every Contribution Counts</title>
-    <link rel="stylesheet" href="style.css">
+    <title>TeamProof | Fair Work. Real Recognition.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-   <!-- Header(Navbar) -->
-<header>
-    <nav class="navbar">
 
-        <!-- Logo -->
-        <a href="index.html" class="logo">
-            <span class="logo-icon">✓</span>
-            <span>Team<span class="logo-highlight">Proof</span></span>
+<header class="site-header">
+    <nav class="navbar navbar-expand-lg landing-container">
+        <a class="brand" href="index.html">
+            <span class="brand-icon"><i class="fa-solid fa-layer-group"></i></span>
+            Team<span>Proof.</span>
         </a>
 
-       <!-- Mobile Menu Button -->
-<button class="menu-toggle" id="menu-toggle"
-        aria-label="Toggle navigation"
-        aria-expanded="false">
-    ☰
-</button>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-<!-- Navigation Links -->
-<ul class="nav-links">
-    <li><a href="index.html"  class="active">Home</a></li>
-    <li><a href="about.html" >About</a></li>
-    <li><a href="features.html">Features</a></li>
-    <li><a href="how-it-works.html">How It Works</a></li>
-    <li><a href="contact.html">Contact</a></li>
-</ul>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav mx-auto" id="publicNavLinks">
+                <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="login.html">Sign In</a></li>
+                <li class="nav-item"><a class="nav-link" href="signup.html">Create Account</a></li>
+            </ul>
 
-        <!-- Action Buttons -->
-        <div class="nav-buttons">
-            <a href="login.html" class="btn-login">Login</a>
-            <a href="signup.html" class="btn-start">Get Started</a>
+            <div class="nav-actions" id="navAuthActions">
+                <a href="login.html" class="login-link">Log in</a>
+                <a href="signup.html" class="btn-primary-custom">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
         </div>
-
     </nav>
 </header>
 
-
-<!--
-
-Hero Section
- 
--->
-<section class="hero">
-
-    <!-- Left Content -->
-    <div class="hero-content">
-
-        <span class="hero-label">FAIRNESS • TEAMWORK • TRANSPARENCY</span>
-
-        <h1>
-            Every Contribution
-            <span>Counts.</span>
-        </h1>
-
-        <p>
-            Track individual contributions, manage team tasks,
-            and bring transparency to every college group project.
-        </p>
-
-        <div class="hero-buttons">
-            <a href="signup.html" class="btn-start">Get Started</a>
-
-            <a href="features.html" class="btn-explore">
-                Explore Features →
-            </a>
-        </div>
-
-        <div class="hero-note">
-            ✔ Better Teamwork &nbsp;&nbsp; ✔ Fair Recognition
-        </div>
-
-    </div>
-
-    <!-- Right Dashboard Preview -->
-    <div class="hero-visual">
-
-        <div class="preview-card">
-
-            <div class="preview-header">
-                <div>
-                    <h3>Project Overview</h3>
-                    <p>Your team's progress at a glance</p>
+<main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="landing-container hero-grid">
+            <div class="hero-content">
+                <div class="hero-label">
+                    <span class="status-dot"></span>
+                    FAIR GROUP PROJECT CONTRIBUTION TRACKER
                 </div>
 
-                <span class="status-badge">Active</span>
-            </div>
+                <h1>Great projects.<br>
+                    <span>Fair contributions.</span>
+                </h1>
 
-            <div class="preview-stats">
+                <p>
+                    Every student deserves accurate recognition for their work.
+                    Assign tasks, link GitHub commits, gather peer and faculty feedback,
+                    and evaluate group projects transparently with TeamProof.
+                </p>
 
-                <div class="stat-box">
-                    <span>Tasks Completed</span>
-                    <h2 id="home-tasks-completed">0</h2>
+                <div class="hero-actions" id="heroActionBtns">
+                    <a href="signup.html" class="btn-primary-custom btn-large">
+                        Start Your Project <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="login.html" class="btn-secondary-custom">
+                        <i class="fa-solid fa-right-to-bracket"></i> Sign In to Workspace
+                    </a>
                 </div>
 
-                <div class="stat-box">
-                    <span>Team Members</span>
-                    <h2 id="home-team-members">0</h2>
-                </div>
-
-            </div>
-
-            <div class="progress-section">
-                <div class="progress-heading">
-                    <span>Project Progress</span>
-                    <strong id="home-progress-text">0%</strong>
-                </div>
-
-                <div class="progress-track">
-                   <div class="progress-fill" id="home-progress-fill"></div>
+                <div class="hero-highlights">
+                    <div class="highlight-stat">
+                        <strong>4 Dedicated Roles</strong>
+                        <span>Student, Leader, Faculty & Admin</span>
+                    </div>
+                    <div class="highlight-stat">
+                        <strong>Transparent Scoring</strong>
+                        <span>Tasks, GitHub links & reviews</span>
+                    </div>
+                    <div class="highlight-stat">
+                        <strong>Live Analytics</strong>
+                        <span>Chart.js reports & CSV exports</span>
+                    </div>
                 </div>
             </div>
 
-            <div class="preview-footer">
-                <span class="check-icon">✓</span>
+            <div class="hero-visual">
+                <div class="visual-glow"></div>
 
-                <div>
-                    <strong>Contributions Tracked</strong>
-                    <p>Every contribution matters.</p>
+                <div class="dashboard-card">
+                    <div class="dash-top">
+                        <div>
+                            <small>ILLUSTRATIVE WORKSPACE PREVIEW</small>
+                            <h3>Sample Team Project</h3>
+                        </div>
+                        <span class="live-badge"><i class="fa-solid fa-circle me-1" style="font-size:7px;"></i> PREVIEW</span>
+                    </div>
+
+                    <div class="progress-info">
+                        <div>
+                            <small>Overall milestone completion</small>
+                            <h2>78%</h2>
+                        </div>
+                        <div class="progress-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    </div>
+
+                    <div class="progress-track">
+                        <span></span>
+                    </div>
+
+                    <div class="dash-divider"></div>
+
+                    <div class="contribution-heading">
+                        <strong>Contribution Breakdown</strong>
+                        <small>Illustrative preview</small>
+                    </div>
+
+                    <div class="member-row">
+                        <div class="member-avatar avatar-orange">J</div>
+                        <div class="member-details"><strong>Jordan Smith</strong><small>Frontend UI & Auth</small></div>
+                        <div class="member-score">92%</div>
+                    </div>
+
+                    <div class="member-row">
+                        <div class="member-avatar avatar-pink">P</div>
+                        <div class="member-details"><strong>Priya Patel</strong><small>Backend APIs & MongoDB</small></div>
+                        <div class="member-score">88%</div>
+                    </div>
+
+                    <div class="member-row">
+                        <div class="member-avatar avatar-purple">A</div>
+                        <div class="member-details"><strong>Alex Vance</strong><small>Team Leader & Reviews</small></div>
+                        <div class="member-score">84%</div>
+                    </div>
+
+                    <div class="dash-footer">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        Role-based access & auditable records built in.
+                    </div>
                 </div>
             </div>
-
         </div>
+    </section>
 
-    </div>
-
-</section>  
-
-
-<!--
- Problem Section 
- -->
-
-<section class="problem-section">
-
-    <div class="section-heading">
-        <span class="section-label">THE CHALLENGE</span>
-
-        <h2>Is Every Team Member <span>Contributing Equally?</span></h2>
-
-        <p>
-            Group projects become challenging when individual contributions
-            aren't clearly tracked and responsibilities aren't transparent.
-        </p>
-    </div>
-
-    <div class="problem-cards">
-
-        <!-- Card 1 -->
-        <div class="problem-card">
-            <div class="problem-icon">⚖</div>
-
-            <h3>Unequal Contributions</h3>
-
-            <p>
-                Some team members do more work while others contribute less,
-                making fair recognition difficult.
-            </p>
+    <!-- Trust Strip -->
+    <section class="trust-strip">
+        <div class="landing-container trust-strip-inner">
+            <span>BUILT FOR ACADEMIC TEAMS</span>
+            <span><i class="fa-solid fa-circle-check"></i> Task & deadline tracking</span>
+            <span><i class="fa-solid fa-circle-check"></i> GitHub commit references</span>
+            <span><i class="fa-solid fa-circle-check"></i> Peer & faculty reviews</span>
+            <span><i class="fa-solid fa-circle-check"></i> Exportable CSV reports</span>
         </div>
+    </section>
 
-        <!-- Card 2 -->
-        <div class="problem-card">
-            <div class="problem-icon">👁</div>
-
-            <h3>Lack of Transparency</h3>
-
-            <p>
-                Without proper records, it's difficult to identify who
-                completed which tasks.
-            </p>
+    <!-- About Section -->
+    <section class="section-compact">
+        <div class="landing-container about-grid">
+            <div>
+                <span class="section-tag">Why TeamProof?</span>
+                <h2>Group work should be <span>fair for everyone.</span></h2>
+            </div>
+            <div class="about-copy">
+                <p>
+                    In group projects, hard-working members often carry hidden workloads while
+                    free-riding goes unnoticed. TeamProof gives students, team leaders, and faculty
+                    a single source of truth for assigned tasks, verified work links, and honest evaluations.
+                </p>
+                <a href="signup.html" class="text-link">Create your account <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
         </div>
+    </section>
 
-        <!-- Card 3 -->
-        <div class="problem-card">
-            <div class="problem-icon">📋</div>
+    <!-- Features Section -->
+    <section class="features-section section-compact">
+        <div class="landing-container">
+            <div class="section-heading">
+                <span class="section-tag">Platform Capabilities</span>
+                <h2>Everything your team needs <span>in one place.</span></h2>
+                <p>Separate, dedicated workspaces for projects, tasks, contributions, analytics, and settings.</p>
+            </div>
 
-            <h3>Unclear Responsibilities</h3>
+            <div class="features-grid">
+                <article class="feature-card">
+                    <div class="feature-icon orange"><i class="fa-solid fa-list-check"></i></div>
+                    <span class="feature-number">01</span>
+                    <h3>Task Assignment</h3>
+                    <p>Assign tasks with clear deadlines, difficulty weights, and priority levels across your team.</p>
+                </article>
 
-            <p>
-                Missing task records and unclear ownership can make
-                teamwork and accountability difficult.
-            </p>
+                <article class="feature-card">
+                    <div class="feature-icon coral"><i class="fa-solid fa-chart-pie"></i></div>
+                    <span class="feature-number">02</span>
+                    <h3>Contribution Scoring</h3>
+                    <p>Transparent scores computed from completed work, difficulty, GitHub links, and peer ratings.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon purple"><i class="fa-solid fa-code-branch"></i></div>
+                    <span class="feature-number">03</span>
+                    <h3>GitHub Evidence</h3>
+                    <p>Attach repository and commit URLs directly to task submissions for fast leader and faculty review.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon orange"><i class="fa-solid fa-file-lines"></i></div>
+                    <span class="feature-number">04</span>
+                    <h3>Reports & CSV Export</h3>
+                    <p>Visual Chart.js progress analytics, student rankings, and downloadable CSV audit files.</p>
+                </article>
+            </div>
         </div>
+    </section>
 
-    </div>
+    <!-- Workflow Section -->
+    <section class="workflow-section section-compact">
+        <div class="landing-container">
+            <div class="section-heading centered">
+                <span class="section-tag">Simple Workflow</span>
+                <h2>From kickoff to <span>fair grading.</span></h2>
+                <p>Four clear steps from setting up your team to generating final academic reports.</p>
+            </div>
 
-</section>
-
-
-<!--
- Our Solution Section
-  -->
-<section class="solution-section">
-
-    <div class="section-heading">
-        <span class="section-label">OUR SOLUTION</span>
-
-        <h2>Make Every <span>Contribution Count.</span></h2>
-
-        <p>
-            TeamProof helps teams organize tasks, track individual work,
-            and make contributions more transparent.
-        </p>
-    </div>
-
-    <div class="solution-cards">
-
-        <!-- Feature 1 -->
-        <div class="solution-card">
-            <div class="solution-icon">📋</div>
-
-            <h3>Task Management</h3>
-
-            <p>
-                Assign tasks, set deadlines, and monitor project progress
-                from one place.
-            </p>
+            <div class="workflow-grid">
+                <div class="workflow-step">
+                    <span>01</span>
+                    <h3>Create a Project</h3>
+                    <p>Set up your group project, define deadlines, and invite student team members.</p>
+                </div>
+                <div class="workflow-step">
+                    <span>02</span>
+                    <h3>Assign Tasks</h3>
+                    <p>Break milestones into prioritized tasks with clear difficulty points and owners.</p>
+                </div>
+                <div class="workflow-step">
+                    <span>03</span>
+                    <h3>Submit Deliverables</h3>
+                    <p>Update task progress, attach notes, and link GitHub commits as proof of work.</p>
+                </div>
+                <div class="workflow-step">
+                    <span>04</span>
+                    <h3>Review & Report</h3>
+                    <p>Collect peer and faculty feedback and export complete contribution reports.</p>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <!-- Feature 2 -->
-        <div class="solution-card">
-            <div class="solution-icon">📁</div>
-
-            <h3>Work Evidence</h3>
-
-            <p>
-                Submit GitHub links, work links, and supporting documents
-                as proof of completed tasks.
-            </p>
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="landing-container cta-content">
+            <span class="section-tag">Ready to start?</span>
+            <h2>Make every contribution <span>count.</span></h2>
+            <p>Sign in with your account credentials or register a new team workspace today.</p>
+            <div class="d-flex justify-content-center flex-wrap gap-3">
+                <a href="signup.html" class="btn-primary-custom btn-large">Create Account <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="login.html" class="btn-secondary-custom">Sign In</a>
+            </div>
         </div>
+    </section>
+</main>
 
-        <!-- Feature 3 -->
-        <div class="solution-card">
-            <div class="solution-icon">📊</div>
-
-            <h3>Contribution Tracking</h3>
-
-            <p>
-                Maintain individual task records and view contribution
-                history through a clear timeline.
-            </p>
-        </div>
-
-        <!-- Feature 4 -->
-        <div class="solution-card">
-            <div class="solution-icon">🛡️</div>
-
-            <h3>Faculty Verification</h3>
-
-            <p>
-                Help faculty review submitted work evidence and verify
-                individual contributions.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- 
-How It Works Section
- -->
-
-<section class="how-section">
-
-    <div class="section-heading">
-        <span class="section-label">HOW IT WORKS</span>
-
-        <h2>Simple Steps. <span>Better Teamwork.</span></h2>
-
-        <p>
-            From creating a project to reviewing contributions,
-            TeamProof keeps every step organized.
-        </p>
-    </div>
-
-    <div class="steps-container">
-
-        <!-- Step 1 -->
-        <div class="step-card">
-            <div class="step-number">01</div>
-            <div class="step-icon">📁</div>
-
-            <h3>Create a Project</h3>
-
-            <p>
-                Create a project, add details, and organize
-                your team's work.
-            </p>
-        </div>
-
-        <!-- Step 2 -->
-        <div class="step-card">
-            <div class="step-number">02</div>
-            <div class="step-icon">📋</div>
-
-            <h3>Assign Tasks</h3>
-
-            <p>
-                Assign responsibilities, set deadlines,
-                and monitor task progress.
-            </p>
-        </div>
-
-        <!-- Step 3 -->
-        <div class="step-card">
-            <div class="step-number">03</div>
-            <div class="step-icon">📤</div>
-
-            <h3>Submit Evidence</h3>
-
-            <p>
-                Share completed work through links
-                and supporting documents.
-            </p>
-        </div>
-
-        <!-- Step 4 -->
-        <div class="step-card">
-            <div class="step-number">04</div>
-            <div class="step-icon">🛡️</div>
-
-            <h3>Review Contributions</h3>
-
-            <p>
-                Faculty reviews submitted evidence
-                and monitors individual contributions.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!--
- Call To Action Section
-  -->
-<section class="cta-section">
-
-    <div class="cta-content">
-
-        <span class="cta-label">START BUILDING BETTER TEAMS</span>
-
-        <h2>Ready to Build <span>Better Teams?</span></h2>
-
-        <p>
-            Bring transparency to your group projects
-            and make every contribution count.
-        </p>
-
-        <a href="signup.html" class="cta-button">
-            Get Started →
+<footer class="site-footer">
+    <div class="landing-container footer-inner">
+        <a class="brand" href="index.html">
+            <span class="brand-icon"><i class="fa-solid fa-layer-group"></i></span>
+            Team<span>Proof.</span>
         </a>
-
+        <p>Fair Group Project Contribution Tracker.</p>
+        <small>© <span id="currentYear"></span> TeamProof. All rights reserved.</small>
     </div>
-
-</section>
-
-<!--
- Footer Section
-  -->
-
-<footer class="footer">
-
-    <div class="footer-container">
-
-        <!-- Brand -->
-        <div class="footer-brand">
-
-            <a href="index.html" class="footer-logo">
-                <span class="footer-logo-icon">✓</span>
-                <span>Team<span>Proof</span></span>
-            </a>
-
-            <p>
-                Every Contribution Counts.
-                Building transparency and accountability
-                in college group projects.
-            </p>
-
-        </div>
-
-        <!-- Quick Links -->
-        <div class="footer-column">
-            <h3>Quick Links</h3>
-
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About Us</a></li>
-                <li><a href="features.html">Features</a></li>
-                <li><a href="how-it-works.html">How It Works</a></li>
-            </ul>
-        </div>
-
-        <!-- Features -->
-        <div class="footer-column">
-            <h3>Our Features</h3>
-
-            <ul>
-                <li><a href="features.html">Task Management</a></li>
-                <li><a href="features.html">Contribution Tracking</a></li>
-                <li><a href="features.html">Work Evidence</a></li>
-                <li><a href="features.html">Reports & Analytics</a></li>
-            </ul>
-        </div>
-
-        <!-- Support -->
-        <div class="footer-column">
-            <h3>Support</h3>
-
-            <ul>
-                <li><a href="contact.html">Contact Us</a></li>
-                <li><a href="login.html">Login</a></li>
-                <li><a href="signup.html">Get Started</a></li>
-            </ul>
-        </div>
-
-    </div>
-
-    <!-- Footer Bottom -->
-    <div class="footer-bottom">
-        <p>© 2026 TeamProof. All rights reserved.</p>
-
-        <p>Every Contribution Counts. 💙</p>
-    </div>
-
 </footer>
 
-<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/script.js"></script>
+<script src="assets/js/api.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const user = TeamProofAPI.getUser();
+    const token = TeamProofAPI.getToken();
+
+    if (token && user && user.role) {
+        const dashboardUrl = TeamProofAPI.getDashboardUrl(user.role);
+
+        const publicNav = document.getElementById('publicNavLinks');
+        if (publicNav) {
+            publicNav.innerHTML = `
+                <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="${dashboardUrl}">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+                <li class="nav-item"><a class="nav-link" href="tasks.html">Tasks</a></li>
+                <li class="nav-item"><a class="nav-link" href="contributions.html">Contributions</a></li>
+                <li class="nav-item"><a class="nav-link" href="reports.html">Reports</a></li>
+            `;
+        }
+
+        const navActions = document.getElementById('navAuthActions');
+        if (navActions) {
+            navActions.innerHTML = `
+                <a href="${dashboardUrl}" class="btn-primary-custom">
+                    <i class="fa-solid fa-gauge-high"></i> Open Dashboard
+                </a>
+            `;
+        }
+
+        const heroActions = document.getElementById('heroActionBtns');
+        if (heroActions) {
+            heroActions.innerHTML = `
+                <a href="${dashboardUrl}" class="btn-primary-custom btn-large">
+                    Go to Your Dashboard <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a href="projects.html" class="btn-secondary-custom">
+                    <i class="fa-solid fa-folder-open"></i> View Projects
+                </a>
+            `;
+        }
+    }
+});
+</script>
 </body>
 </html>

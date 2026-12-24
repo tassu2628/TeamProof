@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | TeamProof</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body>
+
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+        <a href="index.html" class="brand">
+            <span class="brand-mark"><i class="fa-solid fa-layer-group"></i></span>
+            Team<span>Proof.</span>
+        </a>
+
+        <p class="nav-label">Navigation</p>
+        <a href="index.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-house"></i> Home</span>
+        </a>
+        <a href="student-dashboard.html" class="nav-link-custom" id="sidebarHomeLink">
+            <span class="nav-link-left"><i class="fa-solid fa-gauge-high"></i> Dashboard</span>
+        </a>
+        <a href="projects.html" class="nav-link-custom active">
+            <span class="nav-link-left"><i class="fa-solid fa-folder"></i> Projects</span>
+        </a>
+        <a href="tasks.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-list-check"></i> Tasks</span>
+        </a>
+        <a href="contributions.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-chart-line"></i> Contributions</span>
+        </a>
+        <a href="reports.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-file-lines"></i> Reports</span>
+        </a>
+
+        <p class="nav-label">Account &amp; Alerts</p>
+        <button type="button" class="nav-link-custom" id="sidebarNotifBtn">
+            <span class="nav-link-left"><i class="fa-solid fa-bell"></i> Notifications</span>
+            <span class="sidebar-badge d-none" id="sidebarNotifBadge">0</span>
+        </button>
+        <a href="settings.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-gear"></i> Settings</span>
+        </a>
+        <a href="login.html" class="nav-link-custom" id="logoutLink" data-action="logout">
+            <span class="nav-link-left"><i class="fa-solid fa-right-from-bracket"></i> Logout</span>
+        </a>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <div class="d-flex align-items-center gap-3">
+                <button class="menu-btn" id="menuButton" aria-label="Open menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <h1 class="page-title">Project Management</h1>
+                    <p class="page-subtitle">Create, edit, filter, and manage group projects and team rosters.</p>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+                <button class="notif-trigger" aria-label="Notifications" id="notifButton">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+                <div class="d-flex align-items-center gap-2">
+                    <div class="avatar" id="topbarAvatar">U</div>
+                    <div class="d-none d-md-block">
+                        <div class="fw-bold small" id="topbarUserName">User</div>
+                        <div class="text-muted" style="font-size:11px;" id="topbarUserRole">Member</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Project Summary Metrics -->
+        <section class="row g-3 mb-4">
+            <div class="col-6 col-xl-3">
+                <div class="stat-card">
+                    <h3 class="stat-value" id="statTotalProjects">0</h3>
+                    <p class="stat-label">Total Projects</p>
+                </div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="stat-card">
+                    <h3 class="stat-value text-primary" id="statActiveProjects">0</h3>
+                    <p class="stat-label">In Progress</p>
+                </div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="stat-card">
+                    <h3 class="stat-value text-warning" id="statPendingProjects">0</h3>
+                    <p class="stat-label">Planning</p>
+                </div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="stat-card">
+                    <h3 class="stat-value text-success" id="statCompletedProjects">0</h3>
+                    <p class="stat-label">Completed</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search, Filters & Actions -->
+        <section class="panel mb-4 py-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div class="d-flex flex-wrap align-items-center gap-2 flex-grow-1" style="max-width: 680px;">
+                    <div class="input-group input-group-sm flex-grow-1" style="min-width: 220px;">
+                        <span class="input-group-text bg-white border-end-0"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+                        <input type="text" class="form-control border-start-0" id="searchProject" placeholder="Search projects by title, team, or description...">
+                    </div>
+                    <select class="form-select form-select-sm" id="statusFilter" style="width: 155px;">
+                        <option value="all">All Statuses</option>
+                        <option value="active">In Progress</option>
+                        <option value="pending">Planning</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                    <div class="btn-group btn-group-sm" role="group" aria-label="View mode">
+                        <button type="button" class="btn btn-outline-secondary active" id="viewCardsBtn"><i class="fa-solid fa-grip"></i></button>
+                        <button type="button" class="btn btn-outline-secondary" id="viewTableBtn"><i class="fa-solid fa-table-list"></i></button>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-orange" data-bs-toggle="modal" data-bs-target="#projectModal">
+                    <i class="fa-solid fa-plus"></i> Create Project
+                </button>
+            </div>
+        </section>
+
+        <!-- Cards View -->
+        <section class="row g-4" id="projectGrid">
+            <div class="col-12 text-center py-5 text-muted">
+                <i class="fa-solid fa-spinner fa-spin fs-4 text-warning mb-2 d-block"></i>
+                Loading projects...
+            </div>
+        </section>
+
+        <!-- Table View -->
+        <section class="panel d-none" id="projectTablePanel">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle small mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Project</th>
+                            <th>Team / Dept</th>
+                            <th>Members</th>
+                            <th>Progress</th>
+                            <th>Deadline</th>
+                            <th>Status</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="projectTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="panel text-center py-5 d-none">
+            <i class="fa-regular fa-folder-open text-muted" style="font-size: 42px;"></i>
+            <h4 class="mt-3 fw-bold">No projects found</h4>
+            <p class="text-muted small mb-0">Try adjusting your filters or click "Create Project" to start a new team project.</p>
+        </div>
+    </main>
+</div>
+
+<!-- Modal: Project Details -->
+<div class="modal fade" id="detailsProjectModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4">
+            <div class="modal-header border-bottom">
+                <h5 class="modal-title fw-bold" id="detailModalTitle">Project Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="detailModalBody">
+                <div class="text-center py-4 text-muted">Loading project details...</div>
+            </div>
+            <div class="modal-footer border-top">
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Create Project -->
+<div class="modal fade" id="projectModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4">
+            <div class="modal-header border-bottom">
+                <h5 class="modal-title fw-bold">Create New Project</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="projectForm">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Project Title</label>
+                        <input type="text" class="form-control" id="projectName" placeholder="e.g. Distributed Database Engine" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Team Name</label>
+                        <input type="text" class="form-control" id="projectTeamName" value="Team Alpha" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Description</label>
+                        <textarea class="form-control" id="projectDescription" rows="3" required></textarea>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Department</label>
+                            <input type="text" class="form-control" id="projectDept" value="Computer Science" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Deadline</label>
+                            <input type="date" class="form-control" id="projectDeadline" required>
+                        </div>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Status</label>
+                            <select class="form-select" id="projectStatus">
+                                <option value="active" selected>In Progress</option>
+                                <option value="pending">Planning</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">GitHub Repo (Optional)</label>
+                            <input type="url" class="form-control" id="projectGithub" placeholder="https://github.com/...">
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">Initial Team Members (Ctrl/Cmd+Click for multiple)</label>
+                        <select class="form-select" id="projectMembersSelect" multiple style="height: 100px;"></select>
+                    </div>
+                </div>
+                <div class="modal-footer border-top">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn-orange">Create Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Edit Project -->
+<div class="modal fade" id="editProjectModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4">
+            <div class="modal-header border-bottom">
+                <h5 class="modal-title fw-bold">Edit Project</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="editProjectForm">
+                <input type="hidden" id="editProjectId">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Project Title</label>
+                        <input type="text" class="form-control" id="editProjectTitle" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Team Name</label>
+                        <input type="text" class="form-control" id="editProjectTeam" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Description</label>
+                        <textarea class="form-control" id="editProjectDescription" rows="3" required></textarea>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Deadline</label>
+                            <input type="date" class="form-control" id="editProjectDeadline" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Status</label>
+                            <select class="form-select" id="editProjectStatus">
+                                <option value="active">In Progress</option>
+                                <option value="pending">Planning</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Progress (%)</label>
+                            <input type="number" class="form-control" id="editProjectProgress" min="0" max="100">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">GitHub Repo</label>
+                            <input type="url" class="form-control" id="editProjectGithub">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-top">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn-orange">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Manage Members -->
+<div class="modal fade" id="membersModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4">
+            <div class="modal-header border-bottom">
+                <h5 class="modal-title fw-bold">Manage Team Members</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="membersProjectId">
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Add Student Member</label>
+                    <div class="input-group">
+                        <select class="form-select" id="addSingleMemberSelect"></select>
+                        <button type="button" class="btn-orange" onclick="addMemberToProject()">Add</button>
+                    </div>
+                </div>
+                <label class="form-label small fw-semibold">Current Team Roster</label>
+                <div id="currentMembersList" class="border rounded p-2" style="max-height:220px;overflow-y:auto;"></div>
+            </div>
+            <div class="modal-footer border-top">
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Done</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/dashboard-common.js"></script>
+<script>
+    let allProjects = [];
+    let viewMode = 'cards';
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('projectDeadline').min = today;
+        document.getElementById('editProjectDeadline').min = today;
+
+        await Promise.all([loadProjectsData(), loadStudentsList()]);
+
+        document.getElementById('searchProject').addEventListener('input', filterAndRenderProjects);
+        document.getElementById('statusFilter').addEventListener('change', filterAndRenderProjects);
+
+        document.getElementById('viewCardsBtn').addEventListener('click', () => {
+            viewMode = 'cards';
+            document.getElementById('viewCardsBtn').classList.add('active');
+            document.getElementById('viewTableBtn').classList.remove('active');
+            filterAndRenderProjects();
+        });
+        document.getElementById('viewTableBtn').addEventListener('click', () => {
+            viewMode = 'table';
+            document.getElementById('viewTableBtn').classList.add('active');
+            document.getElementById('viewCardsBtn').classList.remove('active');
+            filterAndRenderProjects();
+        });
+    });
+
+    async function loadProjectsData() {
+        try {
+            const res = await TeamProofAPI.getProjects();
+            allProjects = res.projects || [];
+            updateStats(allProjects);
+            filterAndRenderProjects();
+        } catch (err) {
+            document.getElementById('projectGrid').innerHTML =
+                `<div class="col-12 text-center py-5 text-danger">Failed to load projects: ${escapeHtml(err.message)}</div>`;
+        }
+    }
+
+    async function loadStudentsList() {
+        try {
+            const res = await TeamProofAPI.getUsers('role=student');
+            const options = (res.users || []).map(s =>
+                `<option value="${s._id}">${escapeHtml(s.fullName || s.name)} (${escapeHtml(s.email)})</option>`
+            ).join('');
+            document.getElementById('projectMembersSelect').innerHTML = options;
+            document.getElementById('addSingleMemberSelect').innerHTML = '<option value="" disabled selected>Select student</option>' + options;
+        } catch (err) {
+            console.warn('Could not load student list:', err);
+        }
+    }
+
+    function updateStats(projects) {
+        document.getElementById('statTotalProjects').textContent = projects.length;
+        document.getElementById('statActiveProjects').textContent = projects.filter(p => ['active', 'Active', 'In Progress'].includes(p.status)).length;
+        document.getElementById('statPendingProjects').textContent = projects.filter(p => ['pending', 'Pending', 'Planning'].includes(p.status)).length;
+        document.getElementById('statCompletedProjects').textContent = projects.filter(p => ['completed', 'Completed'].includes(p.status)).length;
+    }
+
+    function filterAndRenderProjects() {
+        const query = document.getElementById('searchProject').value.toLowerCase().trim();
+        const status = document.getElementById('statusFilter').value;
+
+        const filtered = allProjects.filter(p => {
+            const name = (p.title || p.projectName || '').toLowerCase();
+            const desc = (p.description || '').toLowerCase();
+            const team = (p.teamName || '').toLowerCase();
+            const matchesQuery = !query || name.includes(query) || desc.includes(query) || team.includes(query);
+
+            let matchesStatus = true;
+            if (status === 'active') matchesStatus = ['active', 'Active', 'In Progress'].includes(p.status);
+            else if (status === 'pending') matchesStatus = ['pending', 'Pending', 'Planning'].includes(p.status);
+            else if (status === 'completed') matchesStatus = ['completed', 'Completed'].includes(p.status);
+
+            return matchesQuery && matchesStatus;
+        });
+
+        const grid = document.getElementById('projectGrid');
+        const tablePanel = document.getElementById('projectTablePanel');
+        const emptyState = document.getElementById('emptyState');
+
+        if (!filtered.length) {
+            grid.classList.add('d-none');
+            tablePanel.classList.add('d-none');
+            emptyState.classList.remove('d-none');
+            return;
+        }
+
+        emptyState.classList.add('d-none');
+
+        if (viewMode === 'table') {
+            grid.classList.add('d-none');
+            tablePanel.classList.remove('d-none');
+            renderTableView(filtered);
+        } else {
+            tablePanel.classList.add('d-none');
+            grid.classList.remove('d-none');
+            renderCardsView(filtered);
+        }
+    }
+
+    function getStatusInfo(status) {
+        if (['completed', 'Completed'].includes(status)) return { cls: 'completed', label: 'Completed' };
+        if (['pending', 'Pending', 'Planning'].includes(status)) return { cls: 'pending', label: 'Planning' };
+        return { cls: 'active', label: 'In Progress' };
+    }
+
+    function renderCardsView(projects) {
+        document.getElementById('projectGrid').innerHTML = projects.map(p => {
+            const title = p.title || p.projectName || 'Project';
+            const progress = p.calculatedProgress !== undefined ? p.calculatedProgress : (p.progress || 0);
+            const deadline = p.deadline ? new Date(p.deadline).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : 'No deadline';
+            const st = getStatusInfo(p.status);
+            const members = Array.isArray(p.members) ? p.members : [];
+            const avatars = members.slice(0, 4).map(m => `<span>${escapeHtml((m.fullName || m.name || 'M').charAt(0).toUpperCase())}</span>`).join('');
+
+            return `
+                <div class="col-md-6 col-xl-4">
+                    <div class="project-card">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="project-icon"><i class="fa-solid fa-folder-open"></i></div>
+                                <span class="status ${st.cls}">${st.label}</span>
+                            </div>
+                            <h3 class="project-title">${escapeHtml(title)}</h3>
+                            <p class="project-description">${escapeHtml(p.description)}</p>
+                            <div class="project-meta">
+                                <span><i class="fa-solid fa-users me-1"></i> ${escapeHtml(p.teamName || 'Team')} (${members.length})</span>
+                                <span><i class="fa-regular fa-calendar me-1"></i> ${deadline}</span>
+                            </div>
+                            <div class="progress mb-2"><div class="progress-bar" style="width:${progress}%"></div></div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <small class="text-muted">${p.totalTasks || 0} tasks · ${progress}% complete</small>
+                                ${p.githubRepo ? `<a href="${escapeHtml(p.githubRepo)}" target="_blank" class="small text-dark fw-semibold"><i class="fa-brands fa-github me-1"></i>Repo</a>` : ''}
+                            </div>
+                        </div>
+
+                        <div class="project-footer">
+                            <div class="team-avatars">${avatars || '<span>+</span>'}</div>
+                            <div class="d-flex align-items-center gap-1">
+                                <button type="button" class="btn btn-sm btn-soft py-1 px-2" onclick="openProjectDetails('${p._id}')">Details</button>
+                                <div class="dropdown">
+                                    <button type="button" class="btn btn-sm btn-light rounded-circle" data-bs-toggle="dropdown" aria-label="Project options">
+                                        <i class="fa-solid fa-ellipsis-vertical text-muted"></i>
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 small">
+                                        <li><button type="button" class="dropdown-item" onclick="openEditProject('${p._id}')"><i class="fa-solid fa-pen me-2 text-muted"></i> Edit Project</button></li>
+                                        <li><button type="button" class="dropdown-item" onclick="openManageMembers('${p._id}')"><i class="fa-solid fa-user-group me-2 text-muted"></i> Manage Members</button></li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li><button type="button" class="dropdown-item text-danger" onclick="deleteProject('${p._id}', '${escapeHtml(title)}')"><i class="fa-solid fa-trash me-2"></i> Delete Project</button></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function renderTableView(projects) {
+        document.getElementById('projectTableBody').innerHTML = projects.map(p => {
+            const title = p.title || p.projectName || 'Project';
+            const progress = p.calculatedProgress !== undefined ? p.calculatedProgress : (p.progress || 0);
+            const deadline = p.deadline ? new Date(p.deadline).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : 'N/A';
+            const st = getStatusInfo(p.status);
+            return `
+                <tr>
+                    <td class="fw-bold">${escapeHtml(title)}</td>
+                    <td>${escapeHtml(p.teamName || 'Team')} · ${escapeHtml(p.department || 'CS')}</td>
+                    <td>${(p.members || []).length}</td>
+                    <td style="min-width:130px;">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="progress flex-grow-1"><div class="progress-bar" style="width:${progress}%"></div></div>
+                            <span>${progress}%</span>
+                        </div>
+                    </td>
+                    <td>${deadline}</td>
+                    <td><span class="status ${st.cls}">${st.label}</span></td>
+                    <td class="text-end text-nowrap">
+                        <button type="button" class="btn btn-sm btn-soft py-0 px-2 me-1" onclick="openProjectDetails('${p._id}')">Details</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2 me-1" onclick="openEditProject('${p._id}')">Edit</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2 me-1" onclick="openManageMembers('${p._id}')">Team</button>
+                        <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" onclick="deleteProject('${p._id}', '${escapeHtml(title)}')"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    async function openProjectDetails(id) {
+        const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById('detailsProjectModal'));
+        document.getElementById('detailModalBody').innerHTML = '<div class="text-center py-4 text-muted">Loading details...</div>';
+        modal.show();
+        try {
+            const res = await TeamProofAPI.getProjectById(id);
+            const p = res.project;
+            const title = p.title || p.projectName || 'Project';
+            document.getElementById('detailModalTitle').textContent = title;
+            const leaderName = p.leader ? (p.leader.fullName || p.leader.name) : 'Unassigned';
+            const membersHtml = (p.members || []).map(m => `<span class="badge bg-light text-dark border me-1 mb-1">${escapeHtml(m.fullName || m.name)}</span>`).join('');
+            const tasksHtml = (p.tasks || []).length
+                ? p.tasks.map(t => `<li class="list-group-item d-flex justify-content-between align-items-center px-0"><span>${escapeHtml(t.title)}</span><span class="status ${['completed', 'done'].includes(t.status) ? 'completed' : 'pending'}">${escapeHtml(t.status)}</span></li>`).join('')
+                : '<li class="list-group-item px-0 text-muted small">No tasks created for this project yet.</li>';
+
+            document.getElementById('detailModalBody').innerHTML = `
+                <p class="text-muted">${escapeHtml(p.description)}</p>
+                <div class="row g-2 mb-3 small">
+                    <div class="col-sm-4"><strong>Team:</strong> ${escapeHtml(p.teamName || 'Team')}</div>
+                    <div class="col-sm-4"><strong>Leader:</strong> ${escapeHtml(leaderName)}</div>
+                    <div class="col-sm-4"><strong>Progress:</strong> ${p.calculatedProgress || 0}%</div>
+                </div>
+                <div class="mb-3"><strong class="small d-block mb-1">Team Members</strong>${membersHtml || '<span class="text-muted small">None</span>'}</div>
+                <div><strong class="small d-block mb-1">Project Tasks (${(p.tasks || []).length})</strong><ul class="list-group list-group-flush">${tasksHtml}</ul></div>
+            `;
+        } catch (err) {
+            document.getElementById('detailModalBody').innerHTML = `<div class="text-danger">${escapeHtml(err.message)}</div>`;
+        }
+    }
+
+    document.getElementById('projectForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const title = document.getElementById('projectName').value.trim();
+        const members = [...document.getElementById('projectMembersSelect').selectedOptions].map(o => o.value);
+        try {
+            await TeamProofAPI.createProject({
+                title,
+                projectName: title,
+                teamName: document.getElementById('projectTeamName').value.trim(),
+                description: document.getElementById('projectDescription').value.trim(),
+                department: document.getElementById('projectDept').value.trim(),
+                deadline: document.getElementById('projectDeadline').value,
+                status: document.getElementById('projectStatus').value,
+                githubRepo: document.getElementById('projectGithub').value.trim(),
+                members
+            });
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('projectModal')).hide();
+            document.getElementById('projectForm').reset();
+            showToast('Project created successfully!', 'success');
+            await loadProjectsData();
+        } catch (err) {
+            showToast(err.message, 'error');
+        }
+    });
+
+    function openEditProject(id) {
+        const p = allProjects.find(item => String(item._id) === String(id));
+        if (!p) return;
+        document.getElementById('editProjectId').value = p._id;
+        document.getElementById('editProjectTitle').value = p.title || p.projectName || '';
+        document.getElementById('editProjectTeam').value = p.teamName || 'Team Alpha';
+        document.getElementById('editProjectDescription').value = p.description || '';
+        document.getElementById('editProjectDeadline').value = p.deadline ? new Date(p.deadline).toISOString().split('T')[0] : '';
+        document.getElementById('editProjectStatus').value = (p.status || 'active').toLowerCase();
+        document.getElementById('editProjectProgress').value = p.progress || 0;
+        document.getElementById('editProjectGithub').value = p.githubRepo || '';
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('editProjectModal')).show();
+    }
+
+    document.getElementById('editProjectForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('editProjectId').value;
+        const title = document.getElementById('editProjectTitle').value.trim();
+        try {
+            await TeamProofAPI.updateProject(id, {
+                title,
+                projectName: title,
+                teamName: document.getElementById('editProjectTeam').value.trim(),
+                description: document.getElementById('editProjectDescription').value.trim(),
+                deadline: document.getElementById('editProjectDeadline').value,
+                status: document.getElementById('editProjectStatus').value,
+                progress: document.getElementById('editProjectProgress').value,
+                githubRepo: document.getElementById('editProjectGithub').value.trim()
+            });
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('editProjectModal')).hide();
+            showToast('Project updated successfully!', 'success');
+            await loadProjectsData();
+        } catch (err) {
+            showToast(err.message, 'error');
+        }
+    });
+
+    async function deleteProject(id, title) {
+        if (!confirm(`Delete project "${title}" and all its tasks?`)) return;
+        try {
+            await TeamProofAPI.deleteProject(id);
+            showToast('Project deleted.', 'success');
+            await loadProjectsData();
+        } catch (err) {
+            showToast(err.message, 'error');
+        }
+    }
+
+    function openManageMembers(id) {
+        const p = allProjects.find(item => String(item._id) === String(id));
+        if (!p) return;
+        document.getElementById('membersProjectId').value = p._id;
+        renderCurrentMembers(p);
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('membersModal')).show();
+    }
+
+    function renderCurrentMembers(project) {
+        const container = document.getElementById('currentMembersList');
+        const members = Array.isArray(project.members) ? project.members : [];
+        if (!members.length) {
+            container.innerHTML = '<div class="text-center py-2 text-muted small">No members assigned.</div>';
+            return;
+        }
+        container.innerHTML = members.map(m => {
+            const memberId = m._id || m;
+            const name = m.fullName || m.name || 'Member';
+            return `
+                <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                    <div>
+                        <span class="fw-bold small">${escapeHtml(name)}</span>
+                        ${m.email ? `<small class="text-muted d-block">${escapeHtml(m.email)}</small>` : ''}
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" style="font-size:11px;" onclick="removeMemberFromProject('${project._id}', '${memberId}')">Remove</button>
+                </div>
+            `;
+        }).join('');
+    }
+
+    async function addMemberToProject() {
+        const projectId = document.getElementById('membersProjectId').value;
+        const userId = document.getElementById('addSingleMemberSelect').value;
+        if (!userId) return showToast('Select a student first.', 'error');
+        try {
+            await TeamProofAPI.addProjectMember(projectId, userId);
+            showToast('Member added!', 'success');
+            await loadProjectsData();
+            const p = allProjects.find(item => String(item._id) === String(projectId));
+            if (p) renderCurrentMembers(p);
+        } catch (err) {
+            showToast(err.message, 'error');
+        }
+    }
+
+    async function removeMemberFromProject(projectId, userId) {
+        try {
+            await TeamProofAPI.removeProjectMember(projectId, userId);
+            showToast('Member removed.', 'success');
+            await loadProjectsData();
+            const p = allProjects.find(item => String(item._id) === String(projectId));
+            if (p) renderCurrentMembers(p);
+        } catch (err) {
+            showToast(err.message, 'error');
+        }
+    }
+</script>
+</body>
+</html>

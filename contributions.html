@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contributions | TeamProof</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body>
+
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+        <a href="index.html" class="brand">
+            <span class="brand-mark"><i class="fa-solid fa-layer-group"></i></span>
+            Team<span>Proof.</span>
+        </a>
+
+        <p class="nav-label">Navigation</p>
+        <a href="index.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-house"></i> Home</span>
+        </a>
+        <a href="student-dashboard.html" class="nav-link-custom" id="sidebarHomeLink">
+            <span class="nav-link-left"><i class="fa-solid fa-gauge-high"></i> Dashboard</span>
+        </a>
+        <a href="projects.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-folder"></i> Projects</span>
+        </a>
+        <a href="tasks.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-list-check"></i> Tasks</span>
+        </a>
+        <a href="contributions.html" class="nav-link-custom active">
+            <span class="nav-link-left"><i class="fa-solid fa-chart-line"></i> Contributions</span>
+        </a>
+        <a href="reports.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-file-lines"></i> Reports</span>
+        </a>
+
+        <p class="nav-label">Account &amp; Alerts</p>
+        <button type="button" class="nav-link-custom" id="sidebarNotifBtn">
+            <span class="nav-link-left"><i class="fa-solid fa-bell"></i> Notifications</span>
+            <span class="sidebar-badge d-none" id="sidebarNotifBadge">0</span>
+        </button>
+        <a href="settings.html" class="nav-link-custom">
+            <span class="nav-link-left"><i class="fa-solid fa-gear"></i> Settings</span>
+        </a>
+        <a href="login.html" class="nav-link-custom" id="logoutLink" data-action="logout">
+            <span class="nav-link-left"><i class="fa-solid fa-right-from-bracket"></i> Logout</span>
+        </a>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <div class="d-flex align-items-center gap-3">
+                <button class="menu-btn" id="menuButton" aria-label="Open menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <h1 class="page-title">Contributions & Reviews</h1>
+                    <p class="page-subtitle">Transparent contribution history, GitHub links, score breakdown, and peer/faculty feedback.</p>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+                <button class="notif-trigger" aria-label="Notifications" id="notifButton">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+                <div class="d-flex align-items-center gap-2">
+                    <div class="avatar" id="topbarAvatar">U</div>
+                    <div class="d-none d-md-block">
+                        <div class="fw-bold small" id="topbarUserName">User</div>
+                        <div class="text-muted" style="font-size:11px;" id="topbarUserRole">Member</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Transparent Score Breakdown -->
+        <section class="panel mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                <div>
+                    <h2 class="section-title">Transparent Contribution Score Breakdown</h2>
+                    <p class="text-muted small mb-0">Calculated from completed tasks (50%), GitHub commit links (25%), and peer/faculty ratings (25%).</p>
+                </div>
+                <div class="text-end">
+                    <span class="fs-3 fw-bold" style="color:var(--orange);" id="summaryOverallScore">--%</span>
+                    <span class="d-block text-muted small">Overall Score</span>
+                </div>
+            </div>
+
+            <div class="progress mb-4" style="height:10px;">
+                <div class="progress-bar" id="summaryProgressBar" style="width:0%"></div>
+            </div>
+
+            <div class="row g-3 text-center">
+                <div class="col-6 col-md-3">
+                    <div class="p-3 rounded bg-light border">
+                        <span class="fw-bold fs-5 d-block" id="summaryTasksDone">0</span>
+                        <small class="text-muted">Completed Tasks</small>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 rounded bg-light border">
+                        <span class="fw-bold fs-5 d-block" id="summaryPoints">0</span>
+                        <small class="text-muted">Earned Points</small>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 rounded bg-light border">
+                        <span class="fw-bold fs-5 d-block" id="summaryGithubLinks">0</span>
+                        <small class="text-muted">GitHub Links</small>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 rounded bg-light border">
+                        <span class="fw-bold fs-5 d-block" id="summaryAvgRating">5.0 ★</span>
+                        <small class="text-muted">Avg Feedback Rating</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contribution History & Leader/Faculty Reviews -->
+        <section class="panel mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                <div>
+                    <h2 class="section-title">Contribution History</h2>
+                    <p class="text-muted small mb-0">Filter deliverables by type or project, inspect GitHub links, and view leader/faculty reviews.</p>
+                </div>
+                <button type="button" class="btn-orange btn-sm" data-bs-toggle="modal" data-bs-target="#logContributionModal">
+                    <i class="fa-solid fa-plus"></i> Log Contribution
+                </button>
+            </div>
+
+            <div class="row g-2 mb-3">
+                <div class="col-md-6">
+                    <input type="text" class="form-control form-control-sm" id="contribSearch" placeholder="Search contributions by title or member...">
+                </div>
+                <div class="col-md-3 col-6">
+                    <select class="form-select form-select-sm" id="contribTypeFilter">
+                        <option value="all">All Types</option>
+                        <option value="code">Code / Feature</option>
+                        <option value="task">Task Completion</option>
+                        <option value="documentation">Documentation</option>
+                        <option value="design">Design</option>
+                        <option value="review">Code Review</option>
+                    </select>
+                </div>
+                <div class="col-md-3 col-6">
+                    <select class="form-select form-select-sm" id="contribStatusFilter">
+                        <option value="all">All Statuses</option>
+                        <option value="approved">Approved</option>
+                        <option value="pending">Pending</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle small mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Member</th>
+                            <th>Project</th>
+                            <th>Contribution & Review Comment</th>
+                            <th>Type</th>
+                            <th>GitHub Link</th>
+                            <th>Pts</th>
+                            <th>Status</th>
+                            <th id="reviewActionHeader" class="d-none text-end">Review</th>
+                        </tr>
+                    </thead>
+                    <tbody id="contributionsTableBody">
+                        <tr><td colspan="8" class="text-center py-4 text-muted">Loading contributions...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Peer, Leader & Faculty Feedback -->
+        <section class="panel">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div>
+                    <h2 class="section-title">Peer, Leader & Faculty Feedback</h2>
+                    <p class="text-muted small mb-0">Qualitative evaluations received and given across group projects.</p>
+                </div>
+                <button type="button" class="btn btn-sm btn-soft" data-bs-toggle="modal" data-bs-target="#feedbackModal">
+                    <i class="fa-solid fa-plus me-1"></i> Give Feedback
+                </button>
+            </div>
+            <div id="feedbackList">
+                <div class="text-center py-3 text-muted small">Loading feedback...</div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- Modal: Log Contribution -->
+<div class="modal fade" id="logContributionModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4">
+            <div class="modal-header border-bottom">
+                <h5 class="modal-title fw-bold">Log Contribution</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="logContributionForm">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Contribution Title</label>
+                        <input type="text" class="form-control" id="contribTitle" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Project</label>
+                        <select class="form-select" id="contribProjectSelect" required></select>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Type</label>
+                            <select class="form-select" id="contribTypeSelect">
+                                <option value="code" selected>Code / Feature</option>
+                                <option value="task">Task Completion</option>
+                                <option value="documentation">Documentation</option>
+                                <option value="design">UI / UX Design</option>
+                                <option value="review">Code Review</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Difficulty</label>
+                            <select class="form-select" id="contribDifficultySelect">
+                                <option value="easy">Easy (10 pts)</option>
+                                <option value="medium" selected>Medium (20 pts)</option>
+                                <option value="hard">Hard (30 pts)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">GitHub Commit or PR Link</label>
+                        <input type="url" class="form-control" id="contribGithubLink" placeholder="https://github.com/org/repo/commit/...">
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">Description</label>
+                        <textarea class="form-control" id="contribDescription" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-top">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn-orange">Log Contribution</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Review Contribution (Leader/Faculty/Admin) -->
+<div class="modal fade" id="reviewContributionModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4">
+            <div class="modal-header border-bottom">
+                <h5 class="modal-title fw-bold">Review Contribution</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="reviewContributionForm">
+                <input type="hidden" id="reviewContribId">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Status</label>
+                        <select class="form-select" id="reviewContribStatus">
+                            <option value="approved">Approved</option>
+                            <option value="pending">Pending</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Points Awarded</label>
+                        <input type="number" class="form-control" id="reviewContribPoints" min="0" max="100" required>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">Review Comment</label>
+                        <textarea class="form-control" id="reviewContribComment" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-top">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn-orange">Save Review</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Give Feedback -->
+<div class="modal fade" id="feedbackModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4">
+            <div class="modal-header border-bottom">
+                <h5 class="modal-title fw-bold">Submit Team Feedback</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="giveFeedbackForm">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Team Member</label>
+                        <select class="form-select" id="feedbackRecipientSelect" required></select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Rating</label>
+                        <select class="form-select" id="feedbackRatingInput">
+                            <option value="5" selected>5 Stars - Excellent</option>
+                            <option value="4">4 Stars - Very Good</option>
+                            <option value="3">3 Stars - Average</option>
+                            <option value="2">2 Stars - Needs Improvement</option>
+                            <option value="1">1 Star - Low Participation</option>
+                        </select>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">Feedback Comment</label>
+                        <textarea class="form-control" id="feedbackCommentText" rows="3" required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-top">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn-orange">Submit Feedback</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/dashboard-common.js"></script>
+<script>
+    let allContributions = [];
+    let isReviewer = false;
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        const user = TeamProofAPI.getUser();
+        isReviewer = user && ['leader', 'faculty', 'admin'].includes(user.role);
+        if (isReviewer) {
+            document.getElementById('reviewActionHeader').classList.remove('d-none');
+        }
+
+        await Promise.all([loadContributionsData(), loadProjectsAndPeers()]);
+        document.getElementById('contribSearch').addEventListener('input', filterAndRenderContributions);
+        document.getElementById('contribTypeFilter').addEventListener('change', filterAndRenderContributions);
+        document.getElementById('contribStatusFilter').addEventListener('change', filterAndRenderContributions);
+    });
+
+    async function loadContributionsData() {
+        try {
+            const [summaryRes, cRes, fRes] = await Promise.all([
+                TeamProofAPI.getContributionSummary(),
+                TeamProofAPI.getContributions(),
+                TeamProofAPI.getFeedback()
+            ]);
+
+            if (summaryRes.success && summaryRes.summary) {
+                const s = summaryRes.summary;
+                document.getElementById('summaryOverallScore').textContent = `${s.overallPercentage}%`;
+                document.getElementById('summaryProgressBar').style.width = `${s.overallPercentage}%`;
+                document.getElementById('summaryTasksDone').textContent = s.completedTasks;
+                document.getElementById('summaryPoints').textContent = s.totalPoints;
+                document.getElementById('summaryGithubLinks').textContent = s.githubContributions;
+                document.getElementById('summaryAvgRating').textContent = `${s.averageRating} ★`;
+            }
+
+            allContributions = cRes.contributions || [];
+            filterAndRenderContributions();
+            renderFeedbackList(fRes.feedbacks || []);
+        } catch (err) {
+            console.error('Contributions data load error:', err);
+        }
+    }
+
+    async function loadProjectsAndPeers() {
+        try {
+            const [pRes, uRes] = await Promise.all([TeamProofAPI.getProjects(), TeamProofAPI.getUsers()]);
+            document.getElementById('contribProjectSelect').innerHTML =
+                '<option value="" disabled selected>Select project</option>' +
+                (pRes.projects || []).map(p => `<option value="${p._id}">${escapeHtml(p.title || p.projectName)}</option>`).join('');
+
+            const currentUser = TeamProofAPI.getUser();
+            document.getElementById('feedbackRecipientSelect').innerHTML =
+                '<option value="" disabled selected>Select teammate</option>' +
+                (uRes.users || [])
+                    .filter(u => !currentUser || String(u._id) !== String(currentUser._id))
+                    .map(u => `<option value="${u._id}">${escapeHtml(u.fullName || u.name)} (${escapeHtml(u.role)})</option>`).join('');
+        } catch (err) {
+            console.warn('Dropdowns error:', err);
+        }
+    }
+
+    function filterAndRenderContributions() {
+        const query = document.getElementById('contribSearch').value.toLowerCase().trim();
+        const typeFilter = document.getElementById('contribTypeFilter').value;
+        const statusFilter = document.getElementById('contribStatusFilter').value;
+
+        const filtered = allContributions.filter(c => {
+            const userName = (c.user ? (c.user.fullName || c.user.name) : '').toLowerCase();
+            const title = (c.title || '').toLowerCase();
+            const matchesQuery = !query || title.includes(query) || userName.includes(query);
+            const matchesType = typeFilter === 'all' || c.contributionType === typeFilter;
+            const matchesStatus = statusFilter === 'all' || c.status === statusFilter;
+            return matchesQuery && matchesType && matchesStatus;
+        });
+
+        const tbody = document.getElementById('contributionsTableBody');
+        if (!filtered.length) {
+            tbody.innerHTML = `<tr><td colspan="${isReviewer ? 8 : 7}" class="text-center py-4 text-muted">No contributions match the active filters.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = filtered.map(c => {
+            const userName = c.user ? (c.user.fullName || c.user.name) : 'Student';
+            const projTitle = c.project ? (c.project.title || c.project.projectName) : 'Project';
+            const github = c.githubCommitLink
+                ? `<a href="${escapeHtml(c.githubCommitLink)}" target="_blank" class="badge bg-dark text-white text-decoration-none"><i class="fa-brands fa-github me-1"></i>Commit</a>`
+                : '<span class="text-muted">None</span>';
+            const reviewNote = c.reviewComment
+                ? `<div class="text-muted mt-1" style="font-size:11.5px;"><i class="fa-solid fa-comment-check me-1 text-success"></i>${escapeHtml(c.reviewComment)}</div>`
+                : '';
+
+            return `
+                <tr>
+                    <td class="fw-bold">${escapeHtml(userName)}</td>
+                    <td>${escapeHtml(projTitle)}</td>
+                    <td><strong>${escapeHtml(c.title)}</strong>${reviewNote}</td>
+                    <td><span class="badge bg-light text-secondary">${escapeHtml((c.contributionType || 'task').toUpperCase())}</span></td>
+                    <td>${github}</td>
+                    <td><span class="badge bg-warning text-dark">+${c.score || 10} pts</span></td>
+                    <td><span class="status ${escapeHtml(c.status || 'approved')}">${escapeHtml(c.status || 'approved')}</span></td>
+                    ${isReviewer ? `<td class="text-end"><button type="button" class="btn btn-sm btn-soft py-0 px-2" onclick="openReviewContribModal('${c._id}')">Review</button></td>` : ''}
+                </tr>
+            `;
+        }).join('');
+    }
+
+    function openReviewContribModal(id) {
+        const c = allContributions.find(item => String(item._id) === String(id));
+        if (!c) return;
+        document.getElementById('reviewContribId').value = c._id;
+        document.getElementById('reviewContribStatus').value = c.status || 'approved';
+        document.getElementById('reviewContribPoints').value = c.score || 10;
+        document.getElementById('reviewContribComment').value = c.reviewComment || '';
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('reviewContributionModal')).show();
+    }
+
+    document.getElementById('reviewContributionForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('reviewContribId').value;
+        try {
+            await TeamProofAPI.reviewContribution(id, {
+                status: document.getElementById('reviewContribStatus').value,
+                scoreAdjustment: document.getElementById('reviewContribPoints').value,
+                reviewComment: document.getElementById('reviewContribComment').value.trim()
+            });
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('reviewContributionModal')).hide();
+            showToast('Contribution review saved!', 'success');
+            await loadContributionsData();
+        } catch (err) {
+            showToast(err.message, 'error');
+        }
+    });
+
+    function renderFeedbackList(feedbacks) {
+        const container = document.getElementById('feedbackList');
+        if (!feedbacks.length) {
+            container.innerHTML = '<div class="text-center py-4 text-muted small">No feedback recorded yet.</div>';
+            return;
+        }
+        container.innerHTML = feedbacks.map(f => {
+            const author = f.fromUser ? (f.fromUser.fullName || f.fromUser.name) : 'Teammate';
+            const recipient = f.toUser ? (f.toUser.fullName || f.toUser.name) : 'Member';
+            const initial = author.charAt(0).toUpperCase();
+            const dateStr = f.createdAt ? new Date(f.createdAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '';
+            return `
+                <div class="feedback-card">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="feedback-avatar">${escapeHtml(initial)}</span>
+                            <div>
+                                <div class="fw-bold small">${escapeHtml(author)} → ${escapeHtml(recipient)}</div>
+                                <span class="text-muted" style="font-size:11px;">${escapeHtml(f.feedbackType.toUpperCase())} · ${dateStr}</span>
+                            </div>
+                        </div>
+                        <span class="text-warning fw-bold small">${'★'.repeat(f.rating || 5)}</span>
+                    </div>
+                    <p class="mb-0 small text-muted">${escapeHtml(f.comment)}</p>
+                </div>
+            `;
+        }).join('');
+    }
+
+    document.getElementById('logContributionForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+            await TeamProofAPI.createContribution({
+                title: document.getElementById('contribTitle').value.trim(),
+                project: document.getElementById('contribProjectSelect').value,
+                contributionType: document.getElementById('contribTypeSelect').value,
+                difficulty: document.getElementById('contribDifficultySelect').value,
+                githubCommitLink: document.getElementById('contribGithubLink').value.trim(),
+                description: document.getElementById('contribDescription').value.trim()
+            });
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('logContributionModal')).hide();
+            document.getElementById('logContributionForm').reset();
+            showToast('Contribution logged successfully!', 'success');
+            await loadContributionsData();
+        } catch (err) {
+            showToast(err.message, 'error');
+        }
+    });
+
+    document.getElementById('giveFeedbackForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const user = TeamProofAPI.getUser();
+        const fbType = user && user.role === 'faculty' ? 'faculty' : (user && user.role === 'leader' ? 'leader' : 'peer');
+        try {
+            await TeamProofAPI.createFeedback({
+                toUser: document.getElementById('feedbackRecipientSelect').value,
+                rating: document.getElementById('feedbackRatingInput').value,
+                comment: document.getElementById('feedbackCommentText').value.trim(),
+                feedbackType: fbType
+            });
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('feedbackModal')).hide();
+            document.getElementById('giveFeedbackForm').reset();
+            showToast('Feedback submitted!', 'success');
+            await loadContributionsData();
+        } catch (err) {
+            showToast(err.message, 'error');
+        }
+    });
+</script>
+</body>
+</html>
